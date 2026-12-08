@@ -1,0 +1,43 @@
+name: SmartGrocer scheduled jobs
+
+# The Render free instance sleeps, so its in-process cron cannot be relied on.
+# This calls the app's own cron endpoint, which wakes the instance and runs the job.
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run due jobs
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          HOUR=$(date -u +%H)
+          DOW=$(date -u +%u)
+
+          call() {
+            local job="$1"
+            local code
+            code=$(curl -sS -o /tmp/out.json -w '%{http_code}' -X POST \
+              -H "x-cron-secret: ${CRON_SECRET}" \
+              "https://smartgrocer.me/api/cron/${job}")
+            echo "${job}: HTTP ${code} $(cat /tmp/out.json)"
+            if [ "$code" != "200" ]; then
+              echo "::error::${job} returned ${code}"
+              exit 1
+            fi
+          }
+
+          call subscriptions
+
+          if [ "$HOUR" = "02" ]; then
+            call backup
+          fi
+
+          if [ "$DOW" = "1" ] && [ "$HOUR" = "08" ]; then
+            call ai-report
+          fi
