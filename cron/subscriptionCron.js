@@ -3,8 +3,7 @@ const User = require('../models/User');
 const Message = require('../models/Message');
 const { sendSubscriptionWarningEmail } = require('../utils/email');
 
-// Run every hour at minute 0
-cron.schedule('0 * * * *', async () => {
+async function runSubscriptionCheck() {
     console.log('⏳ Running Subscription Expiration Cron Job...');
     try {
         const now = new Date();
@@ -91,9 +90,16 @@ cron.schedule('0 * * * *', async () => {
             console.log(`✅ Cron Finished: ${users3Days.length} 3-day, ${users12Hours.length} 12-hour, ${expiredUsers.length} expired.`);
         }
 
+        return { warned3: users3Days.length, warned12: users12Hours.length, expired: expiredUsers.length };
     } catch (err) {
         console.error('❌ Error executing Subscription Cron Job:', err.message);
+        throw err;
     }
-});
+}
 
-module.exports = cron;
+// Run every hour at minute 0 while the process happens to be awake.
+if (process.env.INPROCESS_CRON !== 'false') {
+    cron.schedule('0 * * * *', () => { runSubscriptionCheck().catch(() => {}); });
+}
+
+module.exports = { cron, runSubscriptionCheck };
