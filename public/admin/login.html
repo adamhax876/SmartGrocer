@@ -48,6 +48,26 @@
     </div>
 
     <script>
+        // Carry an existing session over to the server-side cookie the admin pages need.
+        (async () => {
+            const existing = localStorage.getItem('adminToken');
+            if (!existing) return;
+            try {
+                const me = await fetch('/api/auth/me', { headers: { Authorization: 'Bearer ' + existing } });
+                if (!me.ok) {
+                    localStorage.removeItem('adminToken');
+                    localStorage.removeItem('adminData');
+                    return;
+                }
+                const data = await me.json();
+                const role = data.user ? data.user.role : null;
+                if (role === 'admin' || role === 'superadmin' || role === 'support') {
+                    document.cookie = 'adminToken=' + encodeURIComponent(existing) + '; Path=/; Max-Age=86400; SameSite=Lax';
+                    window.location.replace('/admin/dashboard.html');
+                }
+            } catch (e) {}
+        })();
+
         document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = document.getElementById('email').value;
@@ -69,6 +89,7 @@
                     if (data.user && (data.user.role === 'admin' || data.user.role === 'support')) {
                         localStorage.setItem('adminToken', data.token);
                         localStorage.setItem('adminData', JSON.stringify(data.user));
+                        document.cookie = 'adminToken=' + encodeURIComponent(data.token) + '; Path=/; Max-Age=86400; SameSite=Lax';
                         window.location.href = '/admin/dashboard.html';
                     } else {
                         errorDiv.textContent = 'هذا الحساب ليس لديه صلاحيات الإدارة أو الدعم';
