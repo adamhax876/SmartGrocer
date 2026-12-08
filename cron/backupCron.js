@@ -5,8 +5,8 @@ const Sale = require('../models/Sale');
 const Customer = require('../models/Customer');
 const Backup = require('../models/Backup');
 
-// Run every night at 2:00 AM
-cron.schedule('0 2 * * *', async () => {
+async function runBackup() {
+    let saved = 0;
     console.log('☁️ Starting Automated Persistent DB Backup for Pro Users...');
     try {
         // Find all active Pro and Free Trial users
@@ -47,14 +47,22 @@ cron.schedule('0 2 * * *', async () => {
                 await Backup.deleteMany({ _id: { $in: toDelete.map(b => b._id) } });
             }
 
+            saved += 1;
             console.log(`✅ MongoDB Backup created for ${user.storeName} (${customers.length} customers)`);
         }
 
         console.log(`✅ Backup process finished. Saved snapshots for ${proUsers.length} Pro accounts in Atlas.`);
 
+        return { users: proUsers.length, saved };
     } catch (err) {
         console.error('❌ Error executing Backup Cron Job:', err.message);
+        throw err;
     }
-});
+}
 
-module.exports = cron;
+// Run every night at 2:00 AM while the process happens to be awake.
+if (process.env.INPROCESS_CRON !== 'false') {
+    cron.schedule('0 2 * * *', () => { runBackup().catch(() => {}); });
+}
+
+module.exports = { cron, runBackup };
