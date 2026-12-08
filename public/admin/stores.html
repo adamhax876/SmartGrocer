@@ -209,7 +209,7 @@
         if (!token) window.location.href = '/admin/login.html';
 
         function logout() {
-            localStorage.removeItem('adminToken');
+            document.cookie = 'adminToken=; Path=/; Max-Age=0; SameSite=Lax'; localStorage.removeItem('adminToken');
             window.location.href = '/admin/login.html';
         }
 
@@ -309,7 +309,7 @@
                     </select>
                     <label class="block text-sm text-gray-500 mb-1 text-right">ينتهي الاشتراك في يوم:</label>
                     <input type="date" id="swal-endDate" class="w-full border p-2 rounded text-right" value="${defaultDateStr}" style="direction: rtl;">
-                    <p id="trial-hint" class="text-xs text-red-500 text-right mt-1" style="display: none;">النسخة التجريبية 30 يوماً إجبارياً من تاريخ اليوم ولن يُعتد بالتاريخ أعلاه.</p>
+                    <p id="trial-hint" class="text-xs text-red-500 text-right mt-1" style="display: none;">النسخة التجريبية 14 يوماً إجبارياً من تاريخ اليوم ولن يُعتد بالتاريخ أعلاه.</p>
                 `,
                 focusConfirm: false,
                 showCancelButton: true,
