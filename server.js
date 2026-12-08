@@ -198,6 +198,7 @@ app.use('/api/admin', require('./routes/admin'));
 app.use('/api/messages', require('./routes/messages'));
 app.use('/api/payments', require('./routes/payments'));
 app.use('/api/subscription', require('./routes/subscription'));
+app.use('/api/cron', require('./routes/cron'));
 app.use('/api/support', require('./routes/support'));
 
 // Serve frontend: home page for "/", existing .html files, real 404 page for everything else
