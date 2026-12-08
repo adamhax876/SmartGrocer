@@ -102,6 +102,11 @@ app.get(['/', '/index.html'], async (req, res, next) => {
     next();
 });
 
+// Block the static admin pages before anything is served: signed-out visitors
+// get bounced to the login page instead of the admin markup.
+const { adminPageGuard } = require('./middleware/adminAuth');
+app.use('/admin', adminPageGuard);
+
 app.use(express.static(path.join(__dirname, 'public'), {
     setHeaders: (res, path) => {
         if (path.endsWith('.html')) {
