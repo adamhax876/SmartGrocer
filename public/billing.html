@@ -234,6 +234,7 @@
                     const proUsd = data.proPriceUsd || 40;
 
                     rateDisplay.textContent = `1$ = ${egpRate.toFixed(2)} ج.م`;
+                    if ((typeof currentUserLang !== 'undefined' ? currentUserLang : (localStorage.getItem('sg_lang') || 'ar')) !== 'ar') rateDisplay.textContent = rateDisplay.textContent.replace('ج.م', 'EGP');
                     
                     // Update the "~ $X / month" labels too
                     document.querySelectorAll('.usd-price-label').forEach((el, idx) => {
@@ -252,8 +253,8 @@
                 console.error("Exchange rate fetch failed:", error);
                 rateDisplay.innerHTML = `<span class="text-red-400 text-xs">تعذر جلب السعر الحي</span>`;
                 // Fallback fixed rates
-                pBasic.textContent = "1,200"; // roughly 25*48
-                pPro.textContent = "1,920"; // roughly 40*48
+                pBasic.textContent = "199";
+                pPro.textContent = "598";
             }
         }
 
