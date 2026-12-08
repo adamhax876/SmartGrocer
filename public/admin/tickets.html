@@ -185,7 +185,7 @@
             if (searchBox) searchBox.parentElement.style.display = 'none';
         }
 
-        function logout() { localStorage.removeItem('adminToken'); localStorage.removeItem('adminData'); window.location.href = '/admin/login.html'; }
+        function logout() { document.cookie = 'adminToken=; Path=/; Max-Age=0; SameSite=Lax'; localStorage.removeItem('adminToken'); localStorage.removeItem('adminData'); window.location.href = '/admin/login.html'; }
 
         async function adminApi(url, options = {}) {
             options.headers = {
