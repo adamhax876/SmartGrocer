@@ -106,7 +106,7 @@
         const token = localStorage.getItem('adminToken');
         if (!token) window.location.href = '/admin/login.html';
 
-        function logout() { localStorage.removeItem('adminToken'); window.location.href = '/admin/login.html'; }
+        function logout() { document.cookie = 'adminToken=; Path=/; Max-Age=0; SameSite=Lax'; localStorage.removeItem('adminToken'); window.location.href = '/admin/login.html'; }
 
         let paymentMethods = [];
 
