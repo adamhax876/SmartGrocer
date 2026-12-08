@@ -1,0 +1,23 @@
+name: SmartGrocer keep-alive
+
+# Render's free instance sleeps after ~15 minutes idle, so the first visitor pays a
+# ~50s cold start. This keeps it warm during shop hours only, 08:00-23:00 Cairo
+# (06:00-21:00 UTC), and lets it sleep overnight.
+on:
+  schedule:
+    - cron: '*/5 6-21 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Warm the site
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 60 https://smartgrocer.me/)
+          echo "GET / -> HTTP ${code}"
+          if [ "$code" -ge 500 ]; then
+            echo "::error::site returned ${code}"
+            exit 1
+          fi
