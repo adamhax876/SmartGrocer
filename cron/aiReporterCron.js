@@ -4,8 +4,7 @@ const Product = require('../models/Product');
 const Sale = require('../models/Sale');
 const { sendEmailViaAPI } = require('../utils/email');
 
-// Run every Monday at 8:00 AM
-cron.schedule('0 8 * * 1', async () => {
+async function runAIReport() {
     console.log('🤖 Starting AI Business Reporter Cron Job...');
     try {
         // Find active Pro and Free Trial users
@@ -20,10 +19,19 @@ cron.schedule('0 8 * * 1', async () => {
 
         console.log(`✅ AI Reporter finished. Sent reports to ${proUsers.length} Pro accounts.`);
 
+        return { users: proUsers.length };
     } catch (err) {
         console.error('❌ Error executing AI Reporter Cron Job:', err.message);
+        throw err;
     }
-});
+}
+
+// Run every Monday at 8:00 AM while the process happens to be awake.
+if (process.env.INPROCESS_CRON !== 'false') {
+    cron.schedule('0 8 * * 1', () => { runAIReport().catch(() => {}); });
+}
+
+module.exports = { cron, runAIReport };
 
 async function generateAndSendAIReport(user) {
     try {
@@ -132,5 +140,3 @@ async function generateAndSendAIReport(user) {
         console.error(`Failed to generate AI report for user ${user._id}:`, e.message);
     }
 }
-
-module.exports = cron;
