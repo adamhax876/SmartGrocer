@@ -10,7 +10,9 @@
     <meta name="keywords" content="أسعار SmartGrocer, باقات, اشتراكات, نقاط بيع, POS pricing">
     <meta property="og:title" content="الباقات والاشتراكات | SmartGrocer">
     <meta property="og:description" content="اختر الباقة المناسبة لمتجرك. تجربة مجانية 30 يوماً بدون بطاقة ائتمان.">
-    <meta property="og:image" content="https://smartgrocer.me/images/logo.png">
+    <meta property="og:image" content="https://smartgrocer.me/images/og-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://smartgrocer.me/billing.html">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
@@ -112,6 +114,7 @@
         <!-- Pricing Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto mb-20">
             
+            <!-- Price fallback for no-JS visitors and crawlers. The live page overwrites these from /api/settings/public (USD plan price x the daily rate, rounded up). Refresh the literals below when the rate moves, and keep them at or above the charged price. Last set 2026-12-09: rate 54.12, basic 3.67$ -> 199, pro 11.05$ -> 598. -->
             <!-- Standard Plan -->
             <div class="card-hover glass-panel rounded-3xl border border-gray-700/50 overflow-hidden flex flex-col mx-2 md:mx-0">
                 <div class="p-6 md:p-10 border-b border-gray-700/50">
