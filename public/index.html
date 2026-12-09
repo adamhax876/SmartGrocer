@@ -10,7 +10,9 @@
   <meta name="keywords" content="كاشير, نقاط بيع, إدارة مخزون, POS, سوبر ماركت, مبيعات, فواتير, نظام محاسبي">
   <meta property="og:title" content="SmartGrocer — النظام الذكي لإدارة المتاجر">
   <meta property="og:description" content="أقوى نظام سحابي لإدارة المحلات التجارية والمخازن. ابدأ تجربتك المجانية الآن.">
-  <meta property="og:image" content="https://smartgrocer.me/images/logo.png">
+  <meta property="og:image" content="https://smartgrocer.me/images/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://smartgrocer.me">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://smartgrocer.me/">
@@ -338,6 +340,7 @@
         <h3 style="font-size: 1.5rem; color: var(--text); margin-bottom: 0.5rem;" data-i18n="plan_basic">الباقة الأساسية</h3>
         <p style="color: var(--text-secondary); margin-bottom: 1.5rem; height: 50px;" data-i18n="plan_basic_desc">مثالية
           للمحلات الصغيرة أو المتوسطة لفرع واحد.</p>
+        <!-- Price fallback for no-JS visitors and crawlers. The live page overwrites these from /api/settings/public (USD plan price x the daily rate, rounded up). Refresh the literals below when the rate moves, and keep them at or above the charged price. Last set 2026-12-09: rate 54.12, basic 3.67$ -> 199, pro 11.05$ -> 598. -->
         <div style="font-size: 2.5rem; font-weight: 800; color: var(--text); margin-bottom: 1.5rem;"><span id="basic-price-val">199</span> <span data-i18n="cur_egp">ج.م</span><span
             style="font-size: 1rem; color: var(--text-secondary); font-weight: 400;" data-i18n="plan_duration_month"> /
             شهرياً</span></div>
