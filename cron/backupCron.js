@@ -66,3 +66,6 @@ if (process.env.INPROCESS_CRON !== 'false') {
 }
 
 module.exports = { cron, runBackup };
+
+// Repair a missed nightly backup when the process wakes up (the free instance sleeps).
+require('./backupSelfHeal').start();
