@@ -114,14 +114,14 @@
         <!-- Pricing Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto mb-20">
             
-            <!-- Price fallback for no-JS visitors and crawlers. The live page overwrites these from /api/settings/public (USD plan price x the daily rate, rounded up). Refresh the literals below when the rate moves, and keep them at or above the charged price. Last set 2026-12-09: rate 54.12, basic 3.67$ -> 199, pro 11.05$ -> 598. -->
+            <!-- Price fallback for no-JS visitors and crawlers. The live page overwrites these from /api/settings/public (USD plan price x the daily rate, rounded up). The literals below are deliberately parked about 5% above the computed price so a crawler or a no-JS visitor never sees less than we charge; a slightly higher number is harmless, a lower one is not. Refresh them when the rate rises more than about 5%. Last set 2026-12-09: rate 54.12, computed 199/598, buffered ceil 209/628. -->
             <!-- Standard Plan -->
             <div class="card-hover glass-panel rounded-3xl border border-gray-700/50 overflow-hidden flex flex-col mx-2 md:mx-0">
                 <div class="p-6 md:p-10 border-b border-gray-700/50">
                     <h3 class="text-2xl font-bold text-white mb-2" data-i18n="bil_basic">الباقة الأساسية</h3>
                     <p class="text-gray-400 text-sm mb-6" data-i18n="bil_basic_desc">مثالية للمتاجر الناشئة والمتوسطة</p>
                     <div class="flex items-baseline gap-2 mb-2">
-                        <span class="text-4xl md:text-5xl font-black text-white" id="basicPriceEgp">199</span>
+                        <span class="text-4xl md:text-5xl font-black text-white" id="basicPriceEgp">209</span>
                         <span class="text-base md:text-lg text-gray-400 font-semibold" data-i18n="bil_month">ج.م /شهرياً</span>
                     </div>
                     <div class="usd-price-label text-green-400 font-semibold text-sm bg-green-400/10 inline-block px-3 py-1 rounded-lg" dir="ltr">~ 3.67$ / month</div>
@@ -158,7 +158,7 @@
                         <h3 class="text-2xl font-bold text-white mb-2" data-i18n="bil_pro">الباقة الاحترافية</h3>
                         <p class="text-blue-100 text-sm mb-6 pr-8 md:pr-0" data-i18n="bil_pro_desc">الطاقة القصوى لتوسيع إمبراطوريتك</p>
                         <div class="flex items-baseline gap-2 mb-2">
-                            <span class="text-4xl md:text-5xl font-black text-white" id="proPriceEgp">598</span>
+                            <span class="text-4xl md:text-5xl font-black text-white" id="proPriceEgp">628</span>
                             <span class="text-base md:text-lg text-blue-100 font-semibold" data-i18n="bil_month">ج.م /شهرياً</span>
                         </div>
                         <div class="usd-price-label text-white font-semibold text-sm bg-black/20 inline-block px-3 py-1 rounded-lg" dir="ltr">~ 11.05$ / month</div>
@@ -256,8 +256,9 @@
                 console.error("Exchange rate fetch failed:", error);
                 rateDisplay.innerHTML = `<span class="text-red-400 text-xs">تعذر جلب السعر الحي</span>`;
                 // Fallback fixed rates
-                pBasic.textContent = "199";
-                pPro.textContent = "598";
+                // Buffered fallbacks, same rule as the static literals: parked ~5% high so a failed rate fetch never shows less than the charge.
+                pBasic.textContent = "209";
+                pPro.textContent = "628";
             }
         }
 
