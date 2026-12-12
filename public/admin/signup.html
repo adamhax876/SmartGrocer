@@ -1170,6 +1170,42 @@
             window.location.href = 'dashboard.html';
         }
     </script>
+
+    <!-- Admin language dictionary for this page: swaps the visible text and placeholders between English and Arabic -->
+    <button type="button" id="signupLangBtn" onclick="toggleSignupLang()"
+        style="position:fixed;top:16px;left:16px;z-index:50;padding:6px 12px;border-radius:8px;border:1px solid #d1d5db;background:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;">عربي</button>
+    <script>
+        const SIGNUP_AR = {"SmartGrocer — Create Account": "SmartGrocer — إنشاء حساب", "Join SmartGrocer": "انضم إلى SmartGrocer", "Store Owner, Fresh Market": "صاحب متجر، فرش ماركت", "← Back to Home": "← العودة للرئيسية", "Store": "المتجر", "Account": "الحساب", "Security": "الأمان", "Step 1 of 3": "الخطوة 1 من 3", "Step 2 of 3": "الخطوة 2 من 3", "Step 3 of 3": "الخطوة 3 من 3", "Store Information": "بيانات المتجر", "Tell us about your business so we can customize your experience.": "أخبرنا عن نشاطك حتى نخصص تجربتك.", "Store Name": "اسم المتجر", "Please enter your store name": "من فضلك أدخل اسم المتجر", "Store Type": "نوع المتجر", "Supermarket": "سوبر ماركت", "Grocery Store": "بقالة", "Mini Market": "ميني ماركت", "Wholesale": "جملة", "Other": "أخرى", "Location": "الموقع", "Continue": "متابعة", "Back": "رجوع", "Personal Details": "البيانات الشخصية", "Your account information for signing in.": "بيانات حسابك لتسجيل الدخول.", "First Name": "الاسم الأول", "Please enter your first name": "من فضلك أدخل اسمك الأول", "Last Name": "اسم العائلة", "Email Address": "البريد الإلكتروني", "Please enter a valid email": "من فضلك أدخل بريداً صحيحاً", "Phone Number": "رقم الهاتف", "Set Your Password": "تعيين كلمة المرور", "Choose a strong password to protect your account.": "اختر كلمة مرور قوية لحماية حسابك.", "Password": "كلمة المرور", "Confirm Password": "تأكيد كلمة المرور", "Passwords don't match": "كلمتا المرور غير متطابقتين", "I agree to the": "أوافق على", "Terms of Service": "شروط الخدمة", "and": "و", "Privacy Policy": "سياسة الخصوصية", "Create Account": "إنشاء الحساب", "Already have an account?": "لديك حساب بالفعل؟", "Sign in": "تسجيل الدخول", "Please agree to the Terms of Service": "من فضلك وافق على شروط الخدمة"};
+        const SIGNUP_PH_AR = {"e.g. Fresh Market": "مثال: فرش ماركت", "e.g. Riyadh, Saudi Arabia": "مثال: القاهرة، مصر", "John": "أحمد", "Doe": "محمد", "you@store.com": "you@store.com", "+966 5XX XXX XXXX": "+20 1XX XXX XXXX", "Minimum 6 characters": "6 أحرف على الأقل", "Re-enter your password": "أعد كتابة كلمة المرور"};
+        const signupLang = localStorage.getItem('sg_admin_lang') || 'ar';
+        function applySignupLang() {
+            const isAr = signupLang === 'ar';
+            document.documentElement.lang = isAr ? 'ar' : 'en';
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+            document.getElementById('signupLangBtn').textContent = isAr ? 'English' : 'عربي';
+            if (isAr) {
+                const walk = (node) => {
+                    if (node.nodeType === 3) {
+                        const raw = node.nodeValue;
+                        const t = raw.trim();
+                        if (t && SIGNUP_AR[t]) node.nodeValue = raw.replace(t, SIGNUP_AR[t]);
+                    } else if (node.nodeType === 1 && node.tagName !== 'SCRIPT' && node.tagName !== 'STYLE') {
+                        for (let i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i]);
+                    }
+                };
+                walk(document.body);
+                document.querySelectorAll('[placeholder]').forEach(el => {
+                    if (SIGNUP_PH_AR[el.placeholder]) el.placeholder = SIGNUP_PH_AR[el.placeholder];
+                });
+                document.title = SIGNUP_AR[document.title] || document.title;
+            }
+        }
+        function toggleSignupLang() {
+            localStorage.setItem('sg_admin_lang', signupLang === 'ar' ? 'en' : 'ar');
+            location.reload();
+        }
+        document.addEventListener('DOMContentLoaded', applySignupLang);
+    </script>
 </body>
 
 </html>
