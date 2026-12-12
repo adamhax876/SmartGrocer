@@ -6,6 +6,14 @@ const axios = require('axios');
 const auth = require('../middleware/auth');
 const { enforceLockout } = require('../middleware/subscription');
 
+// Revenue a sale actually earned: subtotal minus discount, never the VAT-inclusive total,
+// and only for completed sales (voided and returned ones are excluded everywhere).
+function revenueOf(sale) {
+    const gross = (sale.subtotal === undefined || sale.subtotal === null) ? sale.total : sale.subtotal;
+    return Math.max(0, gross - (sale.discount || 0));
+}
+
+
 router.use(auth);
 router.use(enforceLockout);
 
@@ -25,8 +33,8 @@ router.get('/overview', async (req, res) => {
         }).length;
 
         // Sales & Profit estimate
-        const sales = await Sale.find({ userId });
-        const totalRevenue = sales.reduce((sum, s) => sum + s.total, 0);
+        const sales = await Sale.find({ userId, status: 'completed' });
+        const totalRevenue = sales.reduce((sum, s) => sum + revenueOf(s), 0);
         const totalDiscount = sales.reduce((sum, s) => sum + s.discount, 0);
         const totalTransactions = sales.length;
 
@@ -59,13 +67,13 @@ router.get('/overview', async (req, res) => {
             const monthEnd = new Date(now.getFullYear(), now.getMonth() - i + 1, 0);
             const monthKey = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, '0')}`;
             const monthSales = sales.filter(s => s.createdAt >= month && s.createdAt <= monthEnd);
-            monthlyRevenue[monthKey] = monthSales.reduce((sum, s) => sum + s.total, 0);
+            monthlyRevenue[monthKey] = monthSales.reduce((sum, s) => sum + revenueOf(s), 0);
         }
 
         // Payment method breakdown
         const paymentMethods = { cash: 0, card: 0, digital: 0 };
         sales.forEach(s => {
-            paymentMethods[s.paymentMethod] = (paymentMethods[s.paymentMethod] || 0) + s.total;
+            paymentMethods[s.paymentMethod] = (paymentMethods[s.paymentMethod] || 0) + revenueOf(s);
         });
 
         res.json({
@@ -116,12 +124,12 @@ router.post('/ai-analysis', async (req, res) => {
 
         // Gather comprehensive data
         const [recentSales, products, allSales] = await Promise.all([
-            Sale.find({ userId: user._id, createdAt: { $gte: thirtyDaysAgo } }),
+            Sale.find({ userId: user._id, status: 'completed', createdAt: { $gte: thirtyDaysAgo } }),
             Product.find({ userId: user._id }),
-            Sale.find({ userId: user._id })
+            Sale.find({ userId: user._id, status: 'completed' })
         ]);
 
-        const totalRevenue = recentSales.reduce((sum, s) => sum + s.total, 0);
+        const totalRevenue = recentSales.reduce((sum, s) => sum + revenueOf(s), 0);
         const avgOrder = recentSales.length ? (totalRevenue / recentSales.length) : 0;
 
         // Low stock & expiry analysis
@@ -181,14 +189,14 @@ router.post('/ai-analysis', async (req, res) => {
             const dayEnd = new Date(day.getTime() + 24 * 60 * 60 * 1000);
             const daySales = recentSales.filter(s => s.createdAt >= day && s.createdAt < dayEnd);
             const dayLabel = day.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-            dailyRevenue.push(`${dayLabel}: ${daySales.reduce((s, x) => s + x.total, 0).toFixed(0)} EGP (${daySales.length} orders)`);
+            dailyRevenue.push(`${dayLabel}: ${daySales.reduce((s, x) => s + revenueOf(x), 0).toFixed(0)} EGP (${daySales.length} orders)`);
         }
 
         // Payment methods
         const paymentBreakdown = {};
         recentSales.forEach(s => {
             const m = s.paymentMethod || 'cash';
-            paymentBreakdown[m] = (paymentBreakdown[m] || 0) + s.total;
+            paymentBreakdown[m] = (paymentBreakdown[m] || 0) + revenueOf(s);
         });
         const paymentStr = Object.entries(paymentBreakdown)
             .map(([m, v]) => `${m}: ${v.toFixed(0)} EGP`)
@@ -319,7 +327,7 @@ router.get('/export-excel', async (req, res) => {
         const userId = req.user._id;
         const XLSX = require('xlsx');
 
-        const sales = await Sale.find({ userId }).populate('items.productId');
+        const sales = await Sale.find({ userId, status: 'completed' }).populate('items.productId');
         const products = await Product.find({ userId });
 
         const salesData = sales.map(s => ({
@@ -414,12 +422,12 @@ router.get('/monthly-comparison', async (req, res) => {
         const prevEnd = new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59);
 
         const [currentSales, prevSales] = await Promise.all([
-            Sale.find({ userId, createdAt: { $gte: currentStart, $lte: currentEnd } }),
-            Sale.find({ userId, createdAt: { $gte: prevStart, $lte: prevEnd } })
+            Sale.find({ userId, status: 'completed', createdAt: { $gte: currentStart, $lte: currentEnd } }),
+            Sale.find({ userId, status: 'completed', createdAt: { $gte: prevStart, $lte: prevEnd } })
         ]);
 
-        const currentRevenue = currentSales.reduce((s, sale) => s + sale.total, 0);
-        const prevRevenue = prevSales.reduce((s, sale) => s + sale.total, 0);
+        const currentRevenue = currentSales.reduce((s, sale) => s + revenueOf(sale), 0);
+        const prevRevenue = prevSales.reduce((s, sale) => s + revenueOf(sale), 0);
         const currentOrders = currentSales.length;
         const prevOrders = prevSales.length;
         const currentAvg = currentOrders > 0 ? currentRevenue / currentOrders : 0;

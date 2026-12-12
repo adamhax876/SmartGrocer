@@ -6,6 +6,13 @@ const Customer = require('../models/Customer');
 const auth = require('../middleware/auth');
 const { enforceLockout, enforceLimits } = require('../middleware/subscription');
 
+// Revenue a sale actually earned: subtotal minus discount, never the VAT-inclusive total.
+function revenueOf(sale) {
+    const gross = (sale.subtotal === undefined || sale.subtotal === null) ? sale.total : sale.subtotal;
+    return Math.max(0, gross - (sale.discount || 0));
+}
+
+
 router.use(auth);
 router.use(enforceLockout);
 
@@ -250,7 +257,7 @@ router.get('/', async (req, res) => {
             .sort('-createdAt')
             .limit(parseInt(limit) || 50);
 
-        const totalRevenue = sales.reduce((sum, s) => sum + s.total, 0);
+        const totalRevenue = sales.filter(s => s.status === 'completed').reduce((sum, s) => sum + revenueOf(s), 0);
 
         res.json({
             count: sales.length,
@@ -271,18 +278,18 @@ router.get('/stats', async (req, res) => {
         // Today
         const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const todaySales = await Sale.find({ userId, status: 'completed', createdAt: { $gte: todayStart } });
-        const todayRevenue = todaySales.reduce((sum, s) => sum + s.total, 0);
+        const todayRevenue = todaySales.reduce((sum, s) => sum + revenueOf(s), 0);
 
         // This month
         const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
         const monthSales = await Sale.find({ userId, status: 'completed', createdAt: { $gte: monthStart } });
-        const monthRevenue = monthSales.reduce((sum, s) => sum + s.total, 0);
+        const monthRevenue = monthSales.reduce((sum, s) => sum + revenueOf(s), 0);
 
         // Last month
         const lastMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
         const lastMonthEnd = new Date(now.getFullYear(), now.getMonth(), 0);
         const lastMonthSales = await Sale.find({ userId, status: 'completed', createdAt: { $gte: lastMonthStart, $lte: lastMonthEnd } });
-        const lastMonthRevenue = lastMonthSales.reduce((sum, s) => sum + s.total, 0);
+        const lastMonthRevenue = lastMonthSales.reduce((sum, s) => sum + revenueOf(s), 0);
 
         // Growth
         const growth = lastMonthRevenue > 0
@@ -293,7 +300,7 @@ router.get('/stats', async (req, res) => {
         const dailySales = {};
         monthSales.forEach(sale => {
             const day = sale.createdAt.getDate();
-            dailySales[day] = (dailySales[day] || 0) + sale.total;
+            dailySales[day] = (dailySales[day] || 0) + revenueOf(sale);
         });
 
         // Top products
@@ -322,7 +329,7 @@ router.get('/stats', async (req, res) => {
             dailySales,
             topProducts,
             totalSales: allSales.length,
-            totalRevenue: allSales.reduce((sum, s) => sum + s.total, 0)
+            totalRevenue: allSales.filter(s => s.status === 'completed').reduce((sum, s) => sum + revenueOf(s), 0)
         });
     } catch (error) {
         res.status(500).json({ message: 'حدث خطأ', error: error.message });
