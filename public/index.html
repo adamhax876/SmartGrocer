@@ -546,8 +546,8 @@
           const sRes = await fetch('/api/settings/public');
           const sData = await sRes.json();
           if (sData.success) {
-              if (document.getElementById('basic-price-val')) document.getElementById('basic-price-val').textContent = Math.ceil((sData.basicPriceUsd || 3.67) * (sData.usdEgpRate || 54));
-              if (document.getElementById('pro-price-val')) document.getElementById('pro-price-val').textContent = Math.ceil((sData.proPriceUsd || 11.05) * (sData.usdEgpRate || 54));
+              if (document.getElementById('basic-price-val')) document.getElementById('basic-price-val').textContent = Math.round((sData.basicPriceUsd || 3.67) * (sData.usdEgpRate || 54));
+              if (document.getElementById('pro-price-val')) document.getElementById('pro-price-val').textContent = Math.round((sData.proPriceUsd || 11.05) * (sData.usdEgpRate || 54));
           }
       } catch (e) { console.warn("Could not fetch pricing", e); }
 
