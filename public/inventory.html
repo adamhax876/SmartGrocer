@@ -609,7 +609,7 @@
                         </thead>
                         <tbody id="inventoryTableBody">
                             <tr>
-                                <td colspan="5" style="text-align: center; padding: 2rem;">جاري التحميل...</td>
+                                <td colspan="5" style="text-align: center; padding: 2rem;" data-i18n="loading">جاري التحميل...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -634,6 +634,10 @@
     <script>
         const translations = {
             en: {
+                btn_batches: "📋 Batches",
+                loading: "Loading...",
+                nav_settings: "Store Settings",
+                btn_home: "🏠 Home",
                 nav_dashboard: "Dashboard", nav_products: "Products", nav_inventory: "Inventory", nav_pos: "POS System", nav_sales: "Sales", nav_reports: "Reports", nav_support: "Support",
                 btn_theme: "Theme", btn_logout: "Logout",
                 title_inv: "Inventory & Stock Count",
@@ -642,6 +646,10 @@
                 ph_search_products: "Search by name or barcode..."
             },
             ar: {
+                btn_batches: "📋 الدفعات",
+                loading: "جاري التحميل...",
+                nav_settings: "إعدادات المتجر",
+                btn_home: "🏠 الرئيسية",
                 nav_dashboard: "لوحة التحكم", nav_products: "المنتجات", nav_inventory: "المخزون", nav_pos: "نقطة البيع (POS)", nav_sales: "المبيعات", nav_reports: "التقارير", nav_support: "الدعم الفني",
                 btn_theme: "المظهر", btn_logout: "تسجيل الخروج",
                 title_inv: "إدارة وجرد المخزون",
@@ -723,7 +731,7 @@
                         <td data-label="${translations[currentLang].th_val}" style="color: var(--primary); font-weight: bold;">${stockVal.toFixed(2)}</td>
                         <td data-label="${translations[currentLang].th_action}">
                             <div style="display: flex; gap: 0.5rem;">
-                                <button onclick="showBatches('${p._id}')" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.85rem; flex: 1;">📋 الدفعات</button>
+                                <button onclick="showBatches('${p._id}')" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.85rem; flex: 1;"><span data-i18n="btn_batches">📋 الدفعات</span></button>
                                 <button class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.85rem; flex: 1;" onclick="updateStock('${p._id}', ${p.quantity}, 1)">+1</button>
                                 <button class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.85rem; flex: 1;" onclick="updateStock('${p._id}', ${p.quantity}, -1)">-1</button>
                             </div>
