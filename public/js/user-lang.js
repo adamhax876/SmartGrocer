@@ -1,5 +1,6 @@
 const userTranslations = {
     en: {
+        page_title: "SmartGrocer — Plans & Subscriptions",
         nav_dashboard: "Dashboard", nav_products: "Products", nav_inventory: "Inventory", nav_pos: "POS System", nav_sales: "Sales History", nav_reports: "Reports", nav_settings: "Store Settings", nav_support: "Support",
 
         btn_theme: "Theme", btn_logout: "Logout", btn_home: "🏠 Home", btn_delete_account: "Delete Account",
@@ -143,6 +144,7 @@ const userTranslations = {
 
     },
     ar: {
+        page_title: "الباقات والاشتراكات | SmartGrocer",
         nav_dashboard: "لوحة التحكم", nav_products: "المنتجات", nav_inventory: "المخزون", nav_pos: "نقطة البيع (POS)", nav_sales: "المبيعات", nav_reports: "التقارير", nav_settings: "إعدادات المتجر", nav_support: "الدعم الفني",
 
         btn_theme: "المظهر", btn_logout: "تسجيل الخروج", btn_home: "🏠 الرئيسية", btn_delete_account: "حذف حساب المتجر",
