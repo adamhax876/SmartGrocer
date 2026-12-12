@@ -134,7 +134,7 @@
                 }
             } catch (error) {
                 console.error('Error fetching settings:', error);
-                Swal.fire('خطأ', 'تعذر جلب طرق الدفع', 'error');
+                Swal.fire(AL(AL("خطأ","Error"),"Error"), AL(AL("تعذر جلب طرق الدفع","Could not load payment methods"),"Could not load payment methods"), 'error');
             }
         }
 
@@ -159,7 +159,7 @@
 
         async function addPaymentMethod() {
             const { value: formValues } = await Swal.fire({
-                title: 'إضافة طريقة دفع',
+                title: AL(AL("إضافة طريقة دفع","Add payment method"),"Add payment method"),
                 html:
                     '<input id="swal-input1" class="swal2-input" placeholder="اسم الطريقة (مثال: فودافون كاش)">' +
                     '<input id="swal-input2" class="swal2-input" placeholder="تفاصيل الدفع (الرقم أو الإيميل)">' +
@@ -167,8 +167,8 @@
                     '<input id="swal-input4" class="swal2-input" placeholder="لون الأيقونة Tailwind (مثال: text-blue-500)">',
                 focusConfirm: false,
                 showCancelButton: true,
-                confirmButtonText: 'إضافة',
-                cancelButtonText: 'إلغاء',
+                confirmButtonText: AL(AL("إضافة","Add"),"Add"),
+                cancelButtonText: AL(AL("إلغاء","Cancel"),"Cancel"),
                 preConfirm: () => {
                     return [
                         document.getElementById('swal-input1').value,
@@ -193,7 +193,7 @@
         async function editPaymentMethod(idx) {
             const method = paymentMethods[idx];
             const { value: formValues } = await Swal.fire({
-                title: 'تعديل طريقة دفع',
+                title: AL(AL("تعديل طريقة دفع","Edit payment method"),"Edit payment method"),
                 html:
                     `<input id="swal-input1" class="swal2-input" value="${method.name}">` +
                     `<input id="swal-input2" class="swal2-input" value="${method.details}">` +
@@ -201,8 +201,8 @@
                     `<input id="swal-input4" class="swal2-input" value="${method.color || ''}">`,
                 focusConfirm: false,
                 showCancelButton: true,
-                confirmButtonText: 'حفظ',
-                cancelButtonText: 'إلغاء',
+                confirmButtonText: AL(AL("حفظ","Save"),"Save"),
+                cancelButtonText: AL(AL("إلغاء","Cancel"),"Cancel"),
                 preConfirm: () => {
                     return [
                         document.getElementById('swal-input1').value,
@@ -226,14 +226,14 @@
 
         function deletePaymentMethod(idx) {
             Swal.fire({
-                title: 'هل أنت متأكد؟',
+                title: AL(AL("هل أنت متأكد؟","Are you sure?"),"Are you sure?"),
                 text: "سيتم إزالة الطريقة من واجهة المستخدمين!",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
-                confirmButtonText: 'نعم، احذف',
-                cancelButtonText: 'إلغاء'
+                confirmButtonText: AL(AL("نعم، احذف","Yes, delete"),"Yes, delete"),
+                cancelButtonText: AL(AL("إلغاء","Cancel"),"Cancel")
             }).then((result) => {
                 if (result.isConfirmed) {
                     paymentMethods.splice(idx, 1);
@@ -244,7 +244,7 @@
 
         async function savePaymentMethods() {
             const btn = document.getElementById('saveBtn');
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+            btn.innerHTML = AL("<i class=\"fas fa-spinner fa-spin\"></i> جاري الحفظ...","<i class=\"fas fa-spinner fa-spin\"></i> Saving...");
             btn.disabled = true;
 
             try {
@@ -260,7 +260,7 @@
                     Swal.fire('تم', 'تم حفظ طرق الدفع بنجاح!', 'success');
                 } else { throw new Error(data.message); }
             } catch (err) {
-                Swal.fire('خطأ', err.message || 'حدث خطأ أثناء الحفظ', 'error');
+                Swal.fire(AL(AL("خطأ","Error"),"Error"), err.message || 'حدث خطأ أثناء الحفظ', 'error');
             } finally {
                 btn.innerHTML = '<i class="fas fa-save"></i> حفظ جميع التعديلات';
                 btn.disabled = false;

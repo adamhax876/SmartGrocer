@@ -279,7 +279,7 @@
             e.preventDefault();
             const btn = document.getElementById('saveBtn');
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+            btn.innerHTML = AL("<i class=\"fas fa-spinner fa-spin\"></i> جاري الحفظ...","<i class=\"fas fa-spinner fa-spin\"></i> Saving...");
 
             const settings = [
                 { key: 'site_name', value: document.getElementById('site_name').value },
@@ -304,10 +304,10 @@
                 if (data.success) {
                     Swal.fire({ title: 'تم', text: data.message, icon: 'success', toast: true, position: 'top-end', showConfirmButton: false, timer: 3000 });
                 } else {
-                    Swal.fire('خطأ', data.message, 'error');
+                    Swal.fire(AL(AL("خطأ","Error"),"Error"), data.message, 'error');
                 }
             } catch (e) {
-                Swal.fire('خطأ', 'حدث خطأ غير متوقع', 'error');
+                Swal.fire(AL(AL("خطأ","Error"),"Error"), AL(AL("حدث خطأ غير متوقع","Something went wrong"),"Something went wrong"), 'error');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fas fa-save"></i> حفظ الإعدادات';
@@ -320,14 +320,14 @@
             const fileInput = document.getElementById(isLight ? 'logo_upload' : 'logo_dark_upload');
             const file = fileInput.files[0];
             if (!file) {
-                Swal.fire('تنبيه', 'يرجى اختيار صورة للوجو أولاً', 'warning');
+                Swal.fire(AL(AL("تنبيه","Notice"),"Notice"), AL(AL("يرجى اختيار صورة للوجو أولاً","Pick a logo image first"),"Pick a logo image first"), 'warning');
                 return;
             }
 
             const btn = document.getElementById(isLight ? 'uploadLogoBtn' : 'uploadLogoDarkBtn');
             const ogContent = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin ml-2"></i> جاري الرفع...';
+            btn.innerHTML = AL("<i class=\"fas fa-spinner fa-spin ml-2\"></i> جاري الرفع...","<i class=\"fas fa-spinner fa-spin ml-2\"></i> Uploading...");
 
             const formData = new FormData();
             formData.append('logo', file);
@@ -343,17 +343,17 @@
                 const data = await res.json();
 
                 if (data.success) {
-                    Swal.fire({ title: 'نجاح', text: data.message, icon: 'success', timer: 4000 });
+                    Swal.fire({ title: AL(AL("نجاح","Success"),"Success"), text: data.message, icon: 'success', timer: 4000 });
                     // Update preview immediately
                     const previewId = isLight ? 'logoPreview' : 'logoDarkPreview';
                     const imgName = isLight ? 'logo-light.png' : 'logo.png';
                     document.getElementById(previewId).src = '/images/' + imgName + '?v=' + Date.now();
                     fileInput.value = '';
                 } else {
-                    Swal.fire('خطأ', data.message, 'error');
+                    Swal.fire(AL(AL("خطأ","Error"),"Error"), data.message, 'error');
                 }
             } catch (e) {
-                Swal.fire('خطأ', 'حدث خطأ غير متوقع أثناء الرفع', 'error');
+                Swal.fire(AL(AL("خطأ","Error"),"Error"), AL(AL("حدث خطأ غير متوقع أثناء الرفع","Upload failed"),"Upload failed"), 'error');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = ogContent;
@@ -363,12 +363,12 @@
         // Delete light mode logo
         async function deleteLightLogo() {
             const result = await Swal.fire({
-                title: 'تأكيد الحذف',
+                title: AL(AL("تأكيد الحذف","Confirm delete"),"Confirm delete"),
                 text: 'هل تريد حذف لوجو الوضع النهاري؟ سيتم استخدام اللوجو الأساسي (الوضع الليلي) في كلا الوضعين.',
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonText: 'نعم، احذف',
-                cancelButtonText: 'إلغاء',
+                confirmButtonText: AL(AL("نعم، احذف","Yes, delete"),"Yes, delete"),
+                cancelButtonText: AL(AL("إلغاء","Cancel"),"Cancel"),
                 confirmButtonColor: '#dc2626'
             });
             if (!result.isConfirmed) return;
@@ -384,10 +384,10 @@
                     // Reset light preview to fallback
                     document.getElementById('logoPreview').src = '/images/logo.png?v=' + Date.now();
                 } else {
-                    Swal.fire('خطأ', data.message, 'error');
+                    Swal.fire(AL(AL("خطأ","Error"),"Error"), data.message, 'error');
                 }
             } catch (e) {
-                Swal.fire('خطأ', 'حدث خطأ غير متوقع', 'error');
+                Swal.fire(AL(AL("خطأ","Error"),"Error"), AL(AL("حدث خطأ غير متوقع","Something went wrong"),"Something went wrong"), 'error');
             }
         }
 
@@ -468,7 +468,7 @@
             let url = document.getElementById('newSocialUrl').value.trim();
             
             if (!name || !url) {
-                Swal.fire('تنبيه', 'يرجى إدخال اسم المنصة والرابط', 'warning');
+                Swal.fire(AL(AL("تنبيه","Notice"),"Notice"), 'يرجى إدخال اسم المنصة والرابط', 'warning');
                 return;
             }
 
@@ -506,8 +506,8 @@
                 `,
                 focusConfirm: false,
                 showCancelButton: true,
-                confirmButtonText: 'حفظ',
-                cancelButtonText: 'إلغاء',
+                confirmButtonText: AL(AL("حفظ","Save"),"Save"),
+                cancelButtonText: AL(AL("إلغاء","Cancel"),"Cancel"),
                 customClass: {
                     container: 'admin-swal-container',
                     popup: 'rounded-xl'
@@ -541,7 +541,7 @@
             const btn = document.getElementById('saveSocialBtn');
             const ogContent = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+            btn.innerHTML = AL("<i class=\"fas fa-spinner fa-spin\"></i> جاري الحفظ...","<i class=\"fas fa-spinner fa-spin\"></i> Saving...");
 
             try {
                 const res = await fetch('/api/admin/settings', {
@@ -556,10 +556,10 @@
                 if (data.success) {
                     Swal.fire({ title: 'تم', text: 'تم حفظ روابط التواصل بنجاح', icon: 'success', toast: true, position: 'top-end', showConfirmButton: false, timer: 3000 });
                 } else {
-                    Swal.fire('خطأ', data.message, 'error');
+                    Swal.fire(AL(AL("خطأ","Error"),"Error"), data.message, 'error');
                 }
             } catch (e) {
-                Swal.fire('خطأ', 'حدث خطأ غير متوقع', 'error');
+                Swal.fire(AL(AL("خطأ","Error"),"Error"), AL(AL("حدث خطأ غير متوقع","Something went wrong"),"Something went wrong"), 'error');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = ogContent;
