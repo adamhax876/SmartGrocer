@@ -45,6 +45,24 @@ const saleSchema = new mongoose.Schema({
         enum: ['cash', 'card', 'digital'],
         default: 'cash'
     },
+    status: {
+        type: String,
+        enum: ['completed', 'voided', 'returned'],
+        default: 'completed'
+    },
+    voidedAt: Date,
+    returnedAt: Date,
+    refundTotal: {
+        type: Number,
+        default: 0
+    },
+    returnItems: [{
+        productId: mongoose.Schema.Types.ObjectId,
+        productName: String,
+        quantity: Number,
+        unitPrice: Number,
+        total: Number
+    }],
     customerName: {
         type: String,
         default: 'عميل'

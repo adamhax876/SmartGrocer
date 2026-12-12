@@ -145,6 +145,95 @@ router.post('/', enforceLimits('sales'), async (req, res) => {
     }
 });
 
+
+// Restore stock for a returned/voided quantity, respecting batch-tracked products.
+function restoreStock(product, qty) {
+    if (product.batches && product.batches.length > 0) {
+        product.batches.push({ quantity: qty, expiryDate: null });
+    } else {
+        product.quantity = (product.quantity || 0) + qty;
+    }
+}
+
+// POST /api/sales/:id/void — cancel a completed sale and put all stock back
+router.post('/:id/void', async (req, res) => {
+    try {
+        const sale = await Sale.findOne({ _id: req.params.id, userId: req.user._id });
+        if (!sale) return res.status(404).json({ message: 'الفاتورة غير موجودة' });
+        if (sale.status !== 'completed') return res.status(400).json({ message: 'لا يمكن إلغاء هذه الفاتورة' });
+
+        for (const item of sale.items) {
+            const product = await Product.findOne({ _id: item.productId, userId: req.user._id });
+            if (!product) continue;
+            restoreStock(product, item.quantity);
+            await product.save();
+        }
+
+        sale.status = 'voided';
+        sale.voidedAt = new Date();
+        await sale.save();
+
+        res.json({ success: true, sale });
+    } catch (error) {
+        res.status(500).json({ message: 'حدث خطأ', error: error.message });
+    }
+});
+
+// POST /api/sales/:id/return — record a return, put stock back and adjust the totals
+router.post('/:id/return', async (req, res) => {
+    try {
+        const sale = await Sale.findOne({ _id: req.params.id, userId: req.user._id });
+        if (!sale) return res.status(404).json({ message: 'الفاتورة غير موجودة' });
+        if (sale.status === 'voided') return res.status(400).json({ message: 'الفاتورة ملغاة' });
+        if (sale.status === 'returned') return res.status(400).json({ message: 'تم إرجاع هذه الفاتورة من قبل' });
+
+        const requested = Array.isArray(req.body.items) && req.body.items.length > 0
+            ? req.body.items
+            : sale.items.map(i => ({ productId: String(i.productId), quantity: i.quantity }));
+
+        let refundTotal = 0;
+        const returnItems = [];
+
+        for (const reqItem of requested) {
+            const item = sale.items.find(i => String(i.productId) === String(reqItem.productId));
+            if (!item) return res.status(400).json({ message: 'منتج غير موجود في الفاتورة' });
+            const qty = Number(reqItem.quantity);
+            if (!qty || qty <= 0 || qty > item.quantity) {
+                return res.status(400).json({ message: 'كمية الإرجاع غير صحيحة' });
+            }
+
+            const product = await Product.findOne({ _id: item.productId, userId: req.user._id });
+            if (product) {
+                restoreStock(product, qty);
+                await product.save();
+            }
+
+            const lineTotal = item.unitPrice * qty;
+            refundTotal += lineTotal;
+            returnItems.push({
+                productId: item.productId,
+                productName: item.productName,
+                quantity: qty,
+                unitPrice: item.unitPrice,
+                total: lineTotal
+            });
+        }
+
+        const returnedAll = returnItems.reduce((n, i) => n + i.quantity, 0) ===
+            sale.items.reduce((n, i) => n + i.quantity, 0);
+
+        sale.status = returnedAll ? 'returned' : 'completed';
+        sale.returnedAt = new Date();
+        sale.refundTotal = refundTotal;
+        sale.returnItems = returnItems;
+        await sale.save();
+
+        res.json({ success: true, sale, refundTotal });
+    } catch (error) {
+        res.status(500).json({ message: 'حدث خطأ', error: error.message });
+    }
+});
+
 // GET /api/sales — list sales
 router.get('/', async (req, res) => {
     try {
@@ -181,18 +270,18 @@ router.get('/stats', async (req, res) => {
 
         // Today
         const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const todaySales = await Sale.find({ userId, createdAt: { $gte: todayStart } });
+        const todaySales = await Sale.find({ userId, status: 'completed', createdAt: { $gte: todayStart } });
         const todayRevenue = todaySales.reduce((sum, s) => sum + s.total, 0);
 
         // This month
         const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-        const monthSales = await Sale.find({ userId, createdAt: { $gte: monthStart } });
+        const monthSales = await Sale.find({ userId, status: 'completed', createdAt: { $gte: monthStart } });
         const monthRevenue = monthSales.reduce((sum, s) => sum + s.total, 0);
 
         // Last month
         const lastMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
         const lastMonthEnd = new Date(now.getFullYear(), now.getMonth(), 0);
-        const lastMonthSales = await Sale.find({ userId, createdAt: { $gte: lastMonthStart, $lte: lastMonthEnd } });
+        const lastMonthSales = await Sale.find({ userId, status: 'completed', createdAt: { $gte: lastMonthStart, $lte: lastMonthEnd } });
         const lastMonthRevenue = lastMonthSales.reduce((sum, s) => sum + s.total, 0);
 
         // Growth
