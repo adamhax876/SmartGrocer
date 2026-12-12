@@ -45,6 +45,13 @@
         .r-total-row { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; }
         .close-btn { position: absolute; right: 10px; top: 10px; background: #ef4444; color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
         
+        /* Phone: keep the details column label on one line instead of breaking into letters */
+        @media (max-width: 480px) {
+            table th:last-child, table td:last-child { white-space: nowrap; }
+            table th:last-child { font-size: 0; }
+            table th:last-child::after { content: "\22EF"; font-size: 0.9rem; }
+        }
+
         @media print {
             body * { visibility: hidden; }
             .modal-content, .modal-content * { visibility: visible; }
