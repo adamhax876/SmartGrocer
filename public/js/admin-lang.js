@@ -187,6 +187,12 @@ const adminDict = {
     }
 };
 
+
+// Runtime strings: pick the right language when the admin JS builds a message
+window.AL = function (ar, en) {
+    return (typeof adminLang !== 'undefined' && adminLang === 'en') ? en : ar;
+};
+
 function applyAdminLang() {
     document.documentElement.dir = adminDict[adminLang].dir;
     document.documentElement.lang = adminLang;

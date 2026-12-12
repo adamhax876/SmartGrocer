@@ -289,9 +289,9 @@
             };
 
             const translateMapAr = {
-                'Free Trial': 'فترة تجريبية',
-                'Basic Plan': 'الباقة الأساسية',
-                'Pro Plan': 'الباقة الاحترافية'
+                'Free Trial': AL(AL("فترة تجريبية","Free Trial"),"Free Trial"),
+                'Basic Plan': AL(AL("الباقة الأساسية","Basic Plan"),"Basic Plan"),
+                'Pro Plan': AL(AL("الباقة الاحترافية","Pro Plan"),"Pro Plan")
             };
             const translateMapEn = {
                 'Free Trial': 'Free Trial',
@@ -308,7 +308,7 @@
                     bgColors.push(colorMap[planName] || colorMap['default']);
                 });
             } else {
-                labels = [adminLang === 'ar' ? 'لا يوجد اشتراكات' : 'No Subscriptions'];
+                labels = [adminLang === 'ar' ? AL(AL("لا يوجد اشتراكات","No subscriptions"),"No subscriptions") : 'No Subscriptions'];
                 chartData = [1];
                 bgColors = ['#e2e8f0'];
             }
