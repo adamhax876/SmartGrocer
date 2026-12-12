@@ -672,6 +672,12 @@
                     el.textContent = translations[currentLang][key];
                 }
             });
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (translations[currentLang] && translations[currentLang][key]) {
+                    el.setAttribute('placeholder', translations[currentLang][key]);
+                }
+            });
         }
         updateTexts();
 
@@ -731,7 +737,7 @@
                         <td data-label="${translations[currentLang].th_val}" style="color: var(--primary); font-weight: bold;">${stockVal.toFixed(2)}</td>
                         <td data-label="${translations[currentLang].th_action}">
                             <div style="display: flex; gap: 0.5rem;">
-                                <button onclick="showBatches('${p._id}')" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.85rem; flex: 1;"><span data-i18n="btn_batches">📋 الدفعات</span></button>
+                                <button onclick="showBatches('${p._id}')" class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.85rem; flex: 1;">${(translations[currentLang] && translations[currentLang].btn_batches) || '📋 الدفعات'}</button>
                                 <button class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.85rem; flex: 1;" onclick="updateStock('${p._id}', ${p.quantity}, 1)">+1</button>
                                 <button class="btn btn-outline" style="padding: 0.4rem 0.6rem; font-size: 0.85rem; flex: 1;" onclick="updateStock('${p._id}', ${p.quantity}, -1)">-1</button>
                             </div>
