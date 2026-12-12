@@ -518,10 +518,14 @@
 
                 // Process Sales History
                 sales.forEach(sale => {
-                    totalRevenue += sale.total;
+                    // Voided and returned invoices do not count towards revenue or profit.
+                    if (sale.status && sale.status !== 'completed') return;
+                    // Revenue is pre-tax (subtotal minus discount) so profit never includes collected VAT.
+                    const netRevenue = (sale.subtotal != null ? sale.subtotal : sale.total) - (sale.discount || 0);
+                    totalRevenue += netRevenue;
                     const dateStr = sale.createdAt.split('T')[0];
                     if (!dailyStats[dateStr]) dailyStats[dateStr] = { revenue: 0, cost: 0, profit: 0 };
-                    dailyStats[dateStr].revenue += sale.total;
+                    dailyStats[dateStr].revenue += netRevenue;
 
                     sale.items.forEach(item => {
                         // Find original product to get Cost

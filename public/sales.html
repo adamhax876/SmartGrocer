@@ -248,6 +248,10 @@
                 title_sales: "Sales & Invoices History", btn_refresh: "Refresh 🔄",
                 th_invoice: "Invoice ID", th_date: "Date & Time", th_items: "Items", th_total: "Total", th_method: "Payment", th_details: "Details",
                 btn_view: "View", pay_cash: "Cash", no_sales: "No sales found", invoice_title: "Invoice",
+                btn_void: "Void", btn_return: "Return", badge_voided: "Voided", badge_returned: "Returned",
+                confirm_void_title: "Void this invoice?", confirm_void_text: "The sale is cancelled, the stock goes back and it stops counting in reports.",
+                confirm_return_title: "Return this invoice?", confirm_return_text: "All items go back to stock and the invoice is marked returned.",
+                confirm_yes: "Yes", confirm_no: "Cancel", void_done: "Invoice voided", return_done: "Return recorded:",
                 receipt_date: "Date:", receipt_invoice: "Invoice:", receipt_subtotal: "Subtotal before tax:", receipt_tax: "Tax (14%):", receipt_total: "Total (incl. tax):", receipt_discount: "Discount (Points/Loyalty):", receipt_footer: "Thank you for your visit! 🌟<br>Powered by SmartGrocer"
             },
             ar: {
@@ -256,6 +260,10 @@
                 title_sales: "سجل المبيعات والفواتير", btn_refresh: "تحديث السجل 🔄",
                 th_invoice: "رقم الفاتورة", th_date: "التاريخ والوقت", th_items: "عدد العناصر", th_total: "الإجمالي", th_method: "طريقة الدفع", th_details: "تفاصيل",
                 btn_view: "استعراض", pay_cash: "نقدي", no_sales: "لا توجد مبيعات", invoice_title: "الفاتورة",
+                btn_void: "إلغاء الفاتورة", btn_return: "مرتجع", badge_voided: "ملغاة", badge_returned: "مرتجعة",
+                confirm_void_title: "إلغاء هذه الفاتورة؟", confirm_void_text: "سيتم إلغاء البيع وإرجاع الكمية للمخزون وإخراجها من التقارير.",
+                confirm_return_title: "تسجيل مرتجع لهذه الفاتورة؟", confirm_return_text: "ستعود كل الكميات للمخزون وتُعلَّم الفاتورة كمرتجعة.",
+                confirm_yes: "نعم", confirm_no: "إلغاء", void_done: "تم إلغاء الفاتورة", return_done: "تم تسجيل مرتجع بقيمة:",
                 receipt_date: "التاريخ:", receipt_invoice: "رقم:", receipt_subtotal: "المجموع قبل الضريبة:", receipt_tax: "الضريبة (14%):", receipt_total: "الإجمالي (شامل الضريبة):", receipt_discount: "خصم (نقاط/ولاء):", receipt_footer: "شكراً لزيارتكم! 🌟<br>النظام مدعوم بواسطة SmartGrocer"
             }
         };
@@ -306,8 +314,51 @@
             const btn = e.target.closest('.view-sale-btn');
             if (btn) {
                 showSaleDetails(btn.getAttribute('data-sale-id'));
+                return;
             }
+            const voidBtn = e.target.closest('.void-sale-btn');
+            if (voidBtn) { voidSale(voidBtn.getAttribute('data-sale-id')); return; }
+            const returnBtn = e.target.closest('.return-sale-btn');
+            if (returnBtn) { returnSale(returnBtn.getAttribute('data-sale-id')); return; }
         });
+
+        async function voidSale(saleId) {
+            const ok = await Swal.fire({
+                icon: 'warning',
+                title: t('confirm_void_title'),
+                text: t('confirm_void_text'),
+                showCancelButton: true,
+                confirmButtonText: t('confirm_yes'),
+                cancelButtonText: t('confirm_no')
+            });
+            if (!ok.isConfirmed) return;
+            try {
+                await api('/api/sales/' + saleId + '/void', { method: 'POST' });
+                await loadSales();
+                Swal.fire({ icon: 'success', title: t('void_done'), timer: 1500, showConfirmButton: false });
+            } catch (e) {
+                Swal.fire({ icon: 'error', title: 'Oops...', text: e.message });
+            }
+        }
+
+        async function returnSale(saleId) {
+            const ok = await Swal.fire({
+                icon: 'warning',
+                title: t('confirm_return_title'),
+                text: t('confirm_return_text'),
+                showCancelButton: true,
+                confirmButtonText: t('confirm_yes'),
+                cancelButtonText: t('confirm_no')
+            });
+            if (!ok.isConfirmed) return;
+            try {
+                const res = await api('/api/sales/' + saleId + '/return', { method: 'POST', body: JSON.stringify({}) });
+                await loadSales();
+                Swal.fire({ icon: 'success', title: t('return_done') + ' ' + (res.refundTotal || 0).toFixed(2), timer: 1800, showConfirmButton: false });
+            } catch (e) {
+                Swal.fire({ icon: 'error', title: 'Oops...', text: e.message });
+            }
+        }
 
         let allSales = [];
 
@@ -337,6 +388,11 @@
                 const d = new Date(sale.createdAt);
                 const itemsCount = sale.items.reduce((sum, item) => sum + item.quantity, 0);
                 const payLabel = sale.paymentMethod === 'cash' ? t('pay_cash') : sale.paymentMethod;
+                const statusBadge = sale.status === 'voided'
+                    ? `<span class="badge" style="background:#fee2e2;color:#b91c1c;">${t('badge_voided')}</span>`
+                    : (sale.status === 'returned'
+                        ? `<span class="badge" style="background:#fef3c7;color:#92400e;">${t('badge_returned')} ${(sale.refundTotal || 0).toFixed(2)}</span>`
+                        : '');
 
                 return `
                     <tr>
@@ -345,7 +401,14 @@
                         <td data-label="${t('th_items')}">${itemsCount}</td>
                         <td data-label="${t('th_total')}" style="color: var(--primary); font-weight: bold;">${sale.total.toFixed(2)}</td>
                         <td data-label="${t('th_method')}"><span class="badge badge-success">${payLabel}</span></td>
-                        <td data-label="${t('th_details')}"><button class="btn btn-outline view-sale-btn" data-sale-id="${sale._id}" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;">${t('btn_view')}</button></td>
+                        <td data-label="${t('th_details')}">
+                            <button class="btn btn-outline view-sale-btn" data-sale-id="${sale._id}" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;">${t('btn_view')}</button>
+                            ${statusBadge}
+                            ${sale.status === 'completed' ? `
+                                <button class="btn btn-outline void-sale-btn" data-sale-id="${sale._id}" style="padding: 0.3rem 0.8rem; font-size: 0.85rem; border-color:#ef4444; color:#ef4444;">${t('btn_void')}</button>
+                                <button class="btn btn-outline return-sale-btn" data-sale-id="${sale._id}" style="padding: 0.3rem 0.8rem; font-size: 0.85rem; border-color:#f59e0b; color:#f59e0b;">${t('btn_return')}</button>
+                            ` : ''}
+                        </td>
                     </tr>
                 `;
             }).join('');
