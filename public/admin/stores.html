@@ -223,7 +223,7 @@
                 if (data.success) {
                     renderTable(data.data);
                 } else {
-                    Swal.fire('خطأ', data.message, 'error');
+                    Swal.fire(AL(AL("خطأ","Error"),"Error"), data.message, 'error');
                 }
             } catch (error) {
                 console.error('Error fetching users:', error);
@@ -236,7 +236,7 @@
                 <tr class="border-b hover:bg-gray-50 transition">
                     <td class="px-4 py-4" data-label="${adminDict[adminLang].th_store}">
                         <p class="font-bold text-gray-900">${user.storeName}</p>
-                        <p class="text-xs text-gray-500">${user.fullName} | ${user.country || 'N/A'} | <span class="text-blue-600">${user.storeAddress || 'لا يوجد عنوان'}</span></p>
+                        <p class="text-xs text-gray-500">${user.fullName} | ${user.country || 'N/A'} | <span class="text-blue-600">${user.storeAddress || AL(AL("لا يوجد عنوان","No title"),"No title")}</span></p>
                     </td>
                     <td class="px-4 py-4" data-label="${adminDict[adminLang].th_email}">${user.email}</td>
                     <td class="px-4 py-4" data-label="${adminDict[adminLang].th_type}">
@@ -248,7 +248,7 @@
                     <td class="px-4 py-4" data-label="${adminDict[adminLang].th_plan}">
                         <p class="font-semibold text-purple-700 text-sm">${user.subscriptionPlan || 'Free Trial'}</p>
                         <p class="text-xs font-bold text-gray-500 mt-1">
-                            <span data-translate="lbl_expiry">${adminDict[adminLang].lbl_expiry}</span> ${user.subscriptionEndDate ? new Date(user.subscriptionEndDate).toLocaleDateString('ar-EG') : 'غير محدد'}
+                            <span data-translate="lbl_expiry">${adminDict[adminLang].lbl_expiry}</span> ${user.subscriptionEndDate ? new Date(user.subscriptionEndDate).toLocaleDateString('ar-EG') : AL(AL("غير محدد","Not set"),"Not set")}
                         </p>
                     </td>
                     <td class="px-4 py-4 font-mono text-xs text-blue-600 font-bold" dir="ltr" data-label="${adminDict[adminLang].th_ip}">${user.lastIpAddress || '-'}</td>
@@ -289,7 +289,7 @@
             const defaultDateStr = defaultDate.toISOString().split('T')[0];
 
             const { value: formValues } = await Swal.fire({
-                title: 'تحديد باقة الاشتراك',
+                title: AL(AL("تحديد باقة الاشتراك","Set subscription plan"),"Set subscription plan"),
                 html: `
                     <p class="mb-4 text-sm text-gray-600">اختر الباقة وتاريخ الانتهاء الدقيق لمتجر ${storeName}</p>
                     <select id="swal-plan" class="w-full border p-2 rounded mb-3 text-right" style="direction: rtl;" onchange="
@@ -313,13 +313,13 @@
                 `,
                 focusConfirm: false,
                 showCancelButton: true,
-                confirmButtonText: 'حفظ وتفعيل',
-                cancelButtonText: 'إلغاء',
+                confirmButtonText: AL(AL("حفظ وتفعيل","Save and activate"),"Save and activate"),
+                cancelButtonText: AL(AL("إلغاء","Cancel"),"Cancel"),
                 preConfirm: () => {
                     const plan = document.getElementById('swal-plan').value;
                     const endDate = document.getElementById('swal-endDate').value;
                     if (!plan || !endDate) {
-                        Swal.showValidationMessage('يرجى تحديد الباقة وتاريخ الانتهاء السليم');
+                        Swal.showValidationMessage(AL(AL("يرجى تحديد الباقة وتاريخ الانتهاء السليم","Pick a plan and a valid expiry date"),"Pick a plan and a valid expiry date"));
                     }
                     return { plan, endDate };
                 }
@@ -340,13 +340,13 @@
                     });
                     const data = await res.json();
                     if (data.success) {
-                        Swal.fire('تم التفعيل!', data.message, 'success');
+                        Swal.fire(AL(AL("تم التفعيل!","Activated!"),"Activated!"), data.message, 'success');
                         fetchUsers(); // Refresh table
                     } else {
-                        Swal.fire('خطأ', data.message, 'error');
+                        Swal.fire(AL(AL("خطأ","Error"),"Error"), data.message, 'error');
                     }
                 } catch (err) {
-                    Swal.fire('خطأ', 'حدث خطأ في الاتصال بالسيرفر.', 'error');
+                    Swal.fire(AL(AL("خطأ","Error"),"Error"), AL(AL("حدث خطأ في الاتصال بالسيرفر.","Could not reach the server."),"Could not reach the server."), 'error');
                 }
             }
         }
@@ -358,13 +358,13 @@
 
         async function inviteSupportModal() {
             const { value: email } = await Swal.fire({
-                title: 'دعوة عضو لدعم فني',
+                title: AL(AL("دعوة عضو لدعم فني","Invite a support member"),"Invite a support member"),
                 input: 'email',
-                inputLabel: 'البريد الإلكتروني',
+                inputLabel: AL(AL("البريد الإلكتروني","Email Address"),"Email Address"),
                 inputPlaceholder: 'support@example.com',
                 showCancelButton: true,
-                confirmButtonText: 'إرسال دعوة',
-                cancelButtonText: 'إلغاء',
+                confirmButtonText: AL(AL("إرسال دعوة","Send invite"),"Send invite"),
+                cancelButtonText: AL(AL("إلغاء","Cancel"),"Cancel"),
                 inputValidator: (value) => {
                     if (!value) return 'يجب إدخال بريد إلكتروني!'
                 }
@@ -386,10 +386,10 @@
                     if (data.success) {
                         Swal.fire({ title: 'تمت الدعوة', text: data.message, icon: 'success' });
                     } else {
-                        Swal.fire('خطأ', data.message, 'error');
+                        Swal.fire(AL(AL("خطأ","Error"),"Error"), data.message, 'error');
                     }
                 } catch (err) {
-                    Swal.fire('خطأ', 'حدث خطأ في الاتصال', 'error');
+                    Swal.fire(AL(AL("خطأ","Error"),"Error"), 'حدث خطأ في الاتصال', 'error');
                 }
             }
         }
@@ -421,14 +421,14 @@
 
         async function deleteUser(id) {
             const confirmed = await Swal.fire({
-                title: 'هل أنت متأكد؟',
+                title: AL(AL("هل أنت متأكد؟","Are you sure?"),"Are you sure?"),
                 text: "لن تتمكن من استعادة هذا المتجر!",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
-                confirmButtonText: 'نعم، احذف',
-                cancelButtonText: 'إلغاء'
+                confirmButtonText: AL(AL("نعم، احذف","Yes, delete"),"Yes, delete"),
+                cancelButtonText: AL(AL("إلغاء","Cancel"),"Cancel")
             });
 
             if (confirmed.isConfirmed) {
@@ -522,13 +522,13 @@
             const password = document.getElementById('editPassword').value;
 
             if (!storeName || !fullName) {
-                Swal.fire('خطأ', 'اسم المتجر والاسم الكامل مطلوبان', 'error');
+                Swal.fire(AL(AL("خطأ","Error"),"Error"), 'اسم المتجر والاسم الكامل مطلوبان', 'error');
                 return;
             }
 
             const btn = document.getElementById('saveBtn');
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+            btn.innerHTML = AL("<i class=\"fas fa-spinner fa-spin\"></i> جاري الحفظ...","<i class=\"fas fa-spinner fa-spin\"></i> Saving...");
 
             try {
                 const res = await fetch(`/api/admin/users/${currentEditingUserId}/profile`, {
@@ -546,11 +546,11 @@
                     closeEditModal();
                     fetchUsers();
                 } else {
-                    Swal.fire('خطأ', data.message, 'error');
+                    Swal.fire(AL(AL("خطأ","Error"),"Error"), data.message, 'error');
                 }
             } catch (e) {
                 console.error(e);
-                Swal.fire('خطأ', 'حدث خطأ غير متوقع', 'error');
+                Swal.fire(AL(AL("خطأ","Error"),"Error"), AL(AL("حدث خطأ غير متوقع","Something went wrong"),"Something went wrong"), 'error');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = 'حفظ التعديلات';
@@ -586,7 +586,7 @@
             const image = document.getElementById('msgImage').value;
 
             if (!title || !content) {
-                Swal.fire('تنبيه', 'يرجى إدخال عنوان ومحتوى الرسالة', 'warning');
+                Swal.fire(AL(AL("تنبيه","Notice"),"Notice"), 'يرجى إدخال عنوان ومحتوى الرسالة', 'warning');
                 return;
             }
 
@@ -609,10 +609,10 @@
                     Swal.fire({ title: 'تم', text: 'تم إرسال الرسالة بنجاح', icon: 'success', toast: true, position: 'top-end', showConfirmButton: false, timer: 3000 });
                     closeMessageModal();
                 } else {
-                    Swal.fire('خطأ', data.message, 'error');
+                    Swal.fire(AL(AL("خطأ","Error"),"Error"), data.message, 'error');
                 }
             } catch (e) {
-                Swal.fire('خطأ', 'حدث خطأ، حاول مرة أخرى', 'error');
+                Swal.fire(AL(AL("خطأ","Error"),"Error"), 'حدث خطأ، حاول مرة أخرى', 'error');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال';
@@ -668,7 +668,7 @@
                 showCancelButton: true,
                 confirmButtonColor: '#d33',
                 confirmButtonText: 'نعم، استعد الآن',
-                cancelButtonText: 'إلغاء'
+                cancelButtonText: AL(AL("إلغاء","Cancel"),"Cancel")
             });
 
             if (confirmed.isConfirmed) {
@@ -682,10 +682,10 @@
                     if (data.success) {
                         Swal.fire('تم!', 'تم استعادة البيانات بنجاح.', 'success');
                     } else {
-                        Swal.fire('خطأ', data.message, 'error');
+                        Swal.fire(AL(AL("خطأ","Error"),"Error"), data.message, 'error');
                     }
                 } catch (err) {
-                    Swal.fire('خطأ', 'حدث خطأ في الاتصال بالسيرفر', 'error');
+                    Swal.fire(AL(AL("خطأ","Error"),"Error"), 'حدث خطأ في الاتصال بالسيرفر', 'error');
                 }
             }
         }

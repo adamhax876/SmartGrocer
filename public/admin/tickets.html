@@ -225,7 +225,7 @@
                     if (activeTicket) renderChat(activeTicket, silent);
                 }
             } catch (error) {
-                if (!silent) Swal.fire('خطأ', 'فشل تحميل التذاكر', 'error');
+                if (!silent) Swal.fire(AL(AL("خطأ","Error"),"Error"), AL(AL("فشل تحميل التذاكر","Could not load tickets"),"Could not load tickets"), 'error');
             }
         }
 
@@ -257,7 +257,7 @@
             }
 
             list.innerHTML = filtered.map(t => {
-                const user = t.userId || { fullName: 'مستخدم محذف' };
+                const user = t.userId || { fullName: AL(AL("مستخدم محذف","Deleted user"),"Deleted user") };
                 const dt = new Date(t.createdAt).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
                 const isActive = t._id === activeTicketId ? 'bg-blue-50' : 'bg-white hover:bg-gray-50';
 
@@ -293,8 +293,8 @@
             const panel = document.getElementById('adminTicketSidebar');
             if (panel) panel.classList.remove('mobile-hidden');
             document.getElementById('chatInputArea').classList.add('hidden');
-            document.getElementById('chatUserName').textContent = 'اختر محادثة';
-            document.getElementById('chatStoreName').textContent = 'للرد على العميل';
+            document.getElementById('chatUserName').textContent = AL(AL("اختر محادثة","Select a conversation"),"Select a conversation");
+            document.getElementById('chatStoreName').textContent = AL(AL("للرد على العميل","To reply to the customer"),"To reply to the customer");
             document.getElementById('messagesArea').innerHTML = '<div class="flex h-full items-center justify-center text-gray-400 font-bold bg-white/80 rounded-xl w-fit mx-auto px-6 py-2">اضغط على تذكرة من القائمة الجانبية لبدء المحادثة</div>';
             activeTicketId = null;
             renderConversations();
@@ -324,7 +324,7 @@
             }
 
             // Header UI
-            const user = t.userId || { fullName: 'مستخدم محذف', storeName: '' };
+            const user = t.userId || { fullName: AL(AL("مستخدم محذف","Deleted user"),"Deleted user"), storeName: '' };
             document.getElementById('chatUserName').textContent = user.fullName;
             document.getElementById('chatStoreName').textContent = user.storeName + " - " + t.subject;
             document.getElementById('chatInputArea').classList.remove('hidden');
@@ -399,7 +399,7 @@
                 });
                 loadTickets(true);
             } catch (error) {
-                Swal.fire('خطأ', error.message || 'فشل إرسال الرد', 'error');
+                Swal.fire(AL(AL("خطأ","Error"),"Error"), error.message || AL(AL("فشل إرسال الرد","Could not send the reply"),"Could not send the reply"), 'error');
             }
         }
 

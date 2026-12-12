@@ -94,16 +94,16 @@
                         document.cookie = 'adminToken=' + encodeURIComponent(data.token) + '; Path=/; Max-Age=86400; SameSite=Lax';
                         window.location.href = '/admin/dashboard.html';
                     } else {
-                        errorDiv.textContent = 'هذا الحساب ليس لديه صلاحيات الإدارة أو الدعم';
+                        errorDiv.textContent = AL(AL("هذا الحساب ليس لديه صلاحيات الإدارة أو الدعم","This account has no admin or support permissions"),"This account has no admin or support permissions");
                         errorDiv.classList.remove('hidden');
                     }
                 } else {
-                    errorDiv.textContent = data.message || (window.adminDict ? adminDict[adminLang].login_bad : 'بيانات الدخول غير صحيحة');
+                    errorDiv.textContent = data.message || (window.adminDict ? adminDict[adminLang].login_bad : AL(AL("بيانات الدخول غير صحيحة","Incorrect login details"),"Incorrect login details"));
                     errorDiv.classList.remove('hidden');
                 }
             } catch (error) {
                 console.error('Error:', error);
-                errorDiv.textContent = (window.adminDict ? adminDict[adminLang].login_net : 'حدث خطأ في الاتصال بالخادم');
+                errorDiv.textContent = (window.adminDict ? adminDict[adminLang].login_net : AL(AL("حدث خطأ في الاتصال بالخادم","Could not reach the server"),"Could not reach the server"));
                 errorDiv.classList.remove('hidden');
             }
         });
