@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامج محاسبة للمحلات مع فواتير ومخزون | SmartGrocer</title>
+<meta name="description" content="برنامج محاسبة للمحلات بالعربي: فواتير ضريبية، تكلفة بضاعة مباعة، تقارير أرباح يومية، وتصدير إكسل. جرّب 30 يوم مجاناً.">
+<link rel="canonical" href="https://smartgrocer.me/accounting/">
+<link rel="alternate" hreflang="ar" href="https://smartgrocer.me/accounting/">
+<link rel="alternate" hreflang="en" href="https://smartgrocer.me/en/accounting/">
+<link rel="alternate" hreflang="x-default" href="https://smartgrocer.me/accounting/">
+<meta property="og:title" content="برنامج محاسبة للمحلات مع فواتير ومخزون | SmartGrocer">
+<meta property="og:description" content="برنامج محاسبة للمحلات بالعربي: فواتير ضريبية، تكلفة بضاعة مباعة، تقارير أرباح يومية، وتصدير إكسل. جرّب 30 يوم مجاناً.">
+<meta property="og:url" content="https://smartgrocer.me/accounting/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://smartgrocer.me/images/og-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/css/global.css">
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --brand:#10b981; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 1.25rem; }
+  header.site { border-bottom:1px solid var(--border); background:var(--card); position:sticky; top:0; z-index:20; }
+  header.site .wrap { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-top:.9rem; padding-bottom:.9rem; flex-wrap:wrap; }
+  header.site a.brand { font-weight:800; color:var(--text); text-decoration:none; font-size:1.15rem; }
+  header.site nav a { color:var(--muted); text-decoration:none; margin-inline-start:1rem; font-weight:600; font-size:.95rem; }
+  header.site nav a:hover { color:var(--brand); }
+  .btn { display:inline-block; background:var(--brand); color:#fff; text-decoration:none; font-weight:700; padding:.8rem 1.4rem; border-radius:12px; }
+  .btn.ghost { background:transparent; color:var(--brand); border:2px solid var(--brand); }
+  h1 { font-size:2.1rem; line-height:1.4; margin:0 0 1rem; }
+  h2 { font-size:1.5rem; margin:2.5rem 0 .75rem; }
+  p { color:var(--muted); margin:0 0 1rem; }
+  .hero { padding:3rem 0 2rem; }
+  .plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.25rem; margin:1.5rem 0; }
+  .plan { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:1.5rem; }
+  .plan .price { font-size:2rem; font-weight:800; color:var(--brand); }
+  table { width:100%; border-collapse:collapse; margin:1.5rem 0; background:var(--card); border-radius:14px; overflow:hidden; }
+  th,td { padding:.75rem 1rem; border-bottom:1px solid var(--border); text-align:start; font-size:.95rem; }
+  th { background:rgba(16,185,129,.08); }
+  footer.site { border-top:1px solid var(--border); margin-top:3rem; padding:2rem 0; color:var(--muted); font-size:.9rem; }
+  footer.site a { color:var(--muted); }
+  .lang { font-size:.85rem; font-weight:700; color:var(--brand); text-decoration:none; border:1px solid var(--brand); border-radius:8px; padding:.25rem .6rem; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">SmartGrocer</a>
+    <nav>
+      <a href="/pos/">الكاشير</a>
+      <a href="/inventory/">المخزون</a>
+      <a href="/grocery/">البقالة</a>
+      <a href="/accounting/">المحاسبة</a>
+      <a href="/pricing/">الأسعار</a>
+      <a href="/faq.html">الأسئلة</a>
+      <a href="/en/" class="lang">English</a>
+      <a href="/signup.html" class="btn" style="padding:.55rem 1rem;">جرّب مجاناً</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <h1>برنامج محاسبة للمحلات يجمع الفاتورة والمخزون والربح</h1>
+    <p>كل عملية بيع تُسجَّل بضريبتها وتكلفتها، فتعرف مبيعاتك وربحك اليومي من نفس الشاشة، بدون شيتات إكسيل ولا دفاتر.</p>
+    <p><a class="btn" href="/signup.html">جرّب 30 يوم مجاناً</a></p>
+  </section>
+  <section>
+    <h2>فواتير ضريبية مبسطة</h2>
+    <p>فاتورة بضريبة 14% تُطبع أو تُشارك مع العميل، ومرتجعات وإلغاء فواتير مسجّلة.</p>
+    <h2>تكلفة البضاعة المباعة</h2>
+    <p>كل منتج له سعر تكلفة، والنظام يحسب تكلفة ما بعته فعلاً في الفترة.</p>
+    <h2>تقارير أرباح يومية</h2>
+    <p>صافي الربح بعد الضريبة، وهامش الربح، وأكثر المنتجات مبيعاً.</p>
+    <h2>تصدير Excel</h2>
+    <p>نزّل المبيعات والمخزون للمحاسب أو للتحليل في ملف إكسيل.</p>
+  </section>
+
+  <section>
+    <h2>أسعار الباقات</h2>
+    <div class="plans">
+      <div class="plan"><h3>التجربة المجانية</h3><div class="price">0 ج.م</div>
+        <p>30 يوم بكامل مميزات الباقة الاحترافية، بدون فيزا.</p>
+        <a class="btn ghost" href="/signup.html">ابدأ التجربة</a></div>
+      <div class="plan"><h3>الباقة الأساسية</h3><div class="price">199 ج.م <span style="font-size:.9rem;font-weight:600;color:var(--muted);">/ شهرياً</span></div>
+        <p>حتى 3,000 منتج وحتى 10,000 فاتورة، تقارير مخزون ومبيعات، ودعم فني في أوقات العمل.</p>
+        <a class="btn" href="/signup.html">اشترك في الأساسية</a></div>
+      <div class="plan"><h3>الباقة الاحترافية</h3><div class="price">599 ج.م <span style="font-size:.9rem;font-weight:600;color:var(--muted);">/ شهرياً</span></div>
+        <p>منتجات ومبيعات بلا حدود، مشاركة الفاتورة عبر واتساب، نقاط ولاء، نسخ احتياطي سحابي يومي، ودعم بأولوية.</p>
+        <a class="btn" href="/signup.html">اشترك في الاحترافية</a></div>
+    </div>
+    <p>الدفع عبر إنستاباي. <a href="/pricing/">تفاصيل الأسعار والمقارنة</a></p>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p style="margin:0 0 .5rem;">SmartGrocer — برنامج كاشير وإدارة مخزون للمحلات.</p>
+    <p style="margin:0;">
+      <a href="/">الرئيسية</a> ·
+      <a href="/pos/">برنامج كاشير</a> ·
+      <a href="/inventory/">إدارة المخزون</a> ·
+      <a href="/grocery/">كاشير البقالة</a> ·
+      <a href="/accounting/">برنامج محاسبة</a> ·
+      <a href="/pricing/">الأسعار</a> ·
+      <a href="/faq.html">الأسئلة الشائعة</a> ·
+      <a href="/signup.html">إنشاء حساب</a> ·
+      <a href="/en/">English</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>
