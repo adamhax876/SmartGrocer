@@ -253,8 +253,8 @@
 
                     // Dynamic calculation
                     const loc = (typeof currentUserLang !== 'undefined' ? currentUserLang : (localStorage.getItem('sg_lang') || 'ar')) === 'ar' ? 'ar-EG' : 'en-US';
-                    pBasic.textContent = Math.round(basicUsd * egpRate).toLocaleString(loc);
-                    pPro.textContent = Math.round(proUsd * egpRate).toLocaleString(loc);
+                    pBasic.textContent = Math.round(data.basicPriceEgp || (basicUsd * egpRate)).toLocaleString(loc);
+                    pPro.textContent = Math.round(data.proPriceEgp || (proUsd * egpRate)).toLocaleString(loc);
                 } else {
                     throw new Error('Invalid rate data from backend');
                 }

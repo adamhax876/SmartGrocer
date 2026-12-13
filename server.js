@@ -154,7 +154,10 @@ app.get('/api/settings/public', async (req, res) => {
     socialLinks: settings.social_links || '[]',
     usdEgpRate: cachedUsdRate || 50.85, // Secure fallback
     basicPriceUsd: parseFloat(settings.basic_plan_price) || 10,
-    proPriceUsd: parseFloat(settings.pro_plan_price) || 25
+    proPriceUsd: parseFloat(settings.pro_plan_price) || 25,
+    // Pinned EGP prices: shown to Egyptian visitors as fixed values, independent of the live rate
+    basicPriceEgp: parseFloat(settings.basic_plan_egp) || 199,
+    proPriceEgp: parseFloat(settings.pro_plan_egp) || 599
   });
 });
 
