@@ -2,6 +2,11 @@
 let adminLang = localStorage.getItem('sg_admin_lang') || 'ar';
 const adminDict = {
     ar: {
+        lbl_planPricingEgp: 'أسعار الباقات بالجنيه المصري (EGP)',
+        lbl_basicPriceEgp: 'سعر الباقة الأساسية (EGP)',
+        lbl_proPriceEgp: 'سعر الباقة الاحترافية (EGP)',
+        lbl_priceHintEgp: 'هذان الرقمان يظهران للزوار المصريين كما هما، ولا يتغيران مع سعر الصرف. سعر الدولار أعلاه يظهر للزوار الأجانب كتقدير.',
+
         admin_title_dashboard: "لوحة التحكم | Smart Grocer Admin",
         admin_title_login: "تسجيل الدخول - لوحة الإدارة | Smart Grocer",
         admin_title_payments: "طرق الدفع | Smart Grocer Admin",
@@ -94,6 +99,11 @@ const adminDict = {
         th_stores_shared: 'المتاجر المشتركة'
     },
     en: {
+        lbl_planPricingEgp: 'Plan Pricing in EGP',
+        lbl_basicPriceEgp: 'Basic Plan Price (EGP)',
+        lbl_proPriceEgp: 'Pro Plan Price (EGP)',
+        lbl_priceHintEgp: 'These two numbers are what Egyptian visitors see, fixed and unaffected by the exchange rate. The USD prices above are the estimate shown to foreign visitors.',
+
         admin_title_dashboard: "Dashboard | Smart Grocer Admin",
         admin_title_login: "Admin Login | Smart Grocer Admin",
         admin_title_payments: "Payment Methods | Smart Grocer Admin",
