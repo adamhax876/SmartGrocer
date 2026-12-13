@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title data-i18n="page_title">SmartGrocer — النظام الذكي لإدارة المتاجر</title>
+  <title data-i18n="page_title">برنامج كاشير ونقاط بيع للمحلات | SmartGrocer</title>
   <!-- SEO & Social Meta Tags -->
-  <meta name="description" content="منظومة متكاملة لنقاط البيع (POS)، إدارة المخزون، والتقارير التحليلية. انطلق بتجارتك مع SmartGrocer وارفع أرباحك.">
+  <meta name="description" content="برنامج كاشير عربي للمحلات والسوبر ماركت: فواتير بالباركود، مخزون وتنبيهات صلاحية، وتقارير أرباح. جرّب 30 يوم مجاناً.">
   <meta name="keywords" content="كاشير, نقاط بيع, إدارة مخزون, POS, سوبر ماركت, مبيعات, فواتير, نظام محاسبي">
   <meta property="og:title" content="SmartGrocer — النظام الذكي لإدارة المتاجر">
-  <meta property="og:description" content="أقوى نظام سحابي لإدارة المحلات التجارية والمخازن. ابدأ تجربتك المجانية الآن.">
+  <meta property="og:description" content="برنامج كاشير عربي للمحلات والسوبر ماركت: فواتير بالباركود، مخزون وتنبيهات صلاحية، وتقارير أرباح. جرّب 30 يوم مجاناً.">
   <meta property="og:image" content="https://smartgrocer.me/images/og-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -39,7 +39,12 @@
         "url": "https://smartgrocer.me/",
         "inLanguage": "ar",
         "description": "نظام كاشير وإدارة مخزون بالعربي للمحلات الصغيرة: فواتير بالباركود، تنبيه بالنواقص وتواريخ الصلاحية، تقارير مبيعات، وتصدير إكسيل.",
-        "publisher": {"@id": "https://smartgrocer.me/#organization"}
+        "publisher": {"@id": "https://smartgrocer.me/#organization"},
+        "offers": [
+          {"@type": "Offer", "name": "الباقة الأساسية", "price": "199", "priceCurrency": "EGP", "url": "https://smartgrocer.me/pricing", "availability": "https://schema.org/InStock"},
+          {"@type": "Offer", "name": "الباقة الاحترافية", "price": "599", "priceCurrency": "EGP", "url": "https://smartgrocer.me/pricing", "availability": "https://schema.org/InStock"},
+          {"@type": "Offer", "name": "تجربة مجانية 30 يوم", "price": "0", "priceCurrency": "EGP", "description": "تجربة مجانية 30 يوم بكامل مميزات الباقة الاحترافية، بدون فيزا.", "url": "https://smartgrocer.me/signup.html"}
+        ]
       }
     ]
   }
@@ -256,7 +261,7 @@
         data-i18n="hero_badge">
         🎉 تجربة مجانية شاملة 30 يوماً (بدون فيزا)
       </div>
-      <h1 data-i18n="hero_title">أدر متجرك بذكاء واحترافية</h1>
+      <h1 data-i18n="hero_title">برنامج كاشير وإدارة مخزون للمحلات</h1>
       <p data-i18n="hero_subtitle">منظومة متكاملة لنقاط البيع، إدارة المخزون، والتقارير التحليلية. استمتع بكافة مميزات
         الباقة الاحترافية مجاناً لمدة 30 يوماً واستعد لزيادة أرباحك.</p>
       <div class="hero-btns">
@@ -299,6 +304,29 @@
   </section>
 
   <!-- Pricing Section -->
+  <section class="why" id="why" style="padding: 4rem 5% 1rem;">
+    <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+      <h2 data-i18n="why_title" style="font-size: 2rem; margin-bottom: 2rem; color: var(--text);">ليه أصحاب المحلات بيستخدموا SmartGrocer</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; text-align: start;">
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem;">
+          <div style="font-size: 1.6rem; margin-bottom: .5rem;">⚡</div>
+          <h3 data-i18n="why_1_t" style="font-size: 1.15rem; margin-bottom: .5rem; color: var(--text);">سرعة الكاشير</h3>
+          <p data-i18n="why_1_d" style="color: var(--text-secondary); line-height: 1.7;">فاتورة بالباركود في ثوانٍ، وطباعة مباشرة، بدون تعليمات معقدة.</p>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem;">
+          <div style="font-size: 1.6rem; margin-bottom: .5rem;">📅</div>
+          <h3 data-i18n="why_2_t" style="font-size: 1.15rem; margin-bottom: .5rem; color: var(--text);">منع الخسارة من الصلاحية</h3>
+          <p data-i18n="why_2_d" style="color: var(--text-secondary); line-height: 1.7;">تنبيه قبل انتهاء صلاحية المنتجات وتنبيه بالنواقص، فلا ترمي بضاعة ولا تخسر بيع.</p>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem;">
+          <div style="font-size: 1.6rem; margin-bottom: .5rem;">📈</div>
+          <h3 data-i18n="why_3_t" style="font-size: 1.15rem; margin-bottom: .5rem; color: var(--text);">معرفة الربح اليومي</h3>
+          <p data-i18n="why_3_d" style="color: var(--text-secondary); line-height: 1.7;">تقارير مبيعات وأرباح يومية بالعربي، تعرف منها مكسبك الحقيقي بعد الضريبة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="pricing" id="pricing" style="padding: 5rem 5%; background: var(--bg-card);">
     <div style="text-align: center; max-width: 600px; margin: 0 auto; margin-bottom: 3rem;">
       <h2 style="font-size: 2.2rem; margin-bottom: 1rem; color: var(--text);" data-i18n="pricing_title">باقات تناسب
@@ -398,7 +426,7 @@
     <div id="socialLinksFooter" style="display: flex; justify-content: center; gap: 1.25rem; margin-bottom: 1.5rem; flex-wrap: wrap;"></div>
     <div style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1.5rem; font-size: 0.9rem; flex-wrap: wrap;">
         <a href="/about.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-secondary)'" data-i18n="footer_about">من نحن</a>
-        <a href="/faq.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-secondary)'" data-i18n="footer_faq">الأسئلة الشائعة</a>
+        <a href="/pricing/" style="color: var(--text-secondary); text-decoration: none; margin-inline-end: 1rem;">الأسعار</a><a href="/pos/" style="color: var(--text-secondary); text-decoration: none; margin-inline-end: 1rem;">برنامج كاشير</a><a href="/inventory/" style="color: var(--text-secondary); text-decoration: none; margin-inline-end: 1rem;">إدارة المخزون</a><a href="/grocery/" style="color: var(--text-secondary); text-decoration: none; margin-inline-end: 1rem;">كاشير البقالة</a><a href="/faq.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-secondary)'" data-i18n="footer_faq">الأسئلة الشائعة</a>
         <a href="/privacy.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-secondary)'" data-i18n="footer_privacy">سياسة الخصوصية</a>
         <a href="/terms.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-secondary)'" data-i18n="footer_terms">شروط الاستخدام</a>
     </div>
@@ -410,10 +438,11 @@
     // Dictionary for translation
     const translations = {
       en: {
-                page_title: "SmartGrocer — Smart Store Management System",
+                page_title: "Cashier & POS Software for Shops | SmartGrocer",
         nav_login: "Login",
         nav_signup: "Register",
-        hero_title: "Manage Your Store Intelligently",
+        hero_title: "Cashier and Inventory Software for Shops",
+        why_title: "Why shop owners use SmartGrocer", why_1_t: "Fast checkout", why_1_d: "A barcoded invoice in seconds, printed straight away, with nothing complicated to learn.", why_2_t: "Stop expiry losses", why_2_d: "Expiry warnings and low-stock alerts, so you neither throw stock away nor lose a sale.", why_3_t: "Know your daily profit", why_3_d: "Daily sales and profit reports in Arabic, with the real figure after tax.",
         hero_subtitle: "An all-in-one POS, inventory management, and analytics platform. Enjoy all Pro features free for 30 days and get ready to multiply your profits.",
         hero_badge: "🎉 30-Day Free Unlocked Trial (No CC Required)",
         hero_btn_start: "Start Your Free Trial Now",
@@ -464,7 +493,8 @@
                 page_title: "SmartGrocer — النظام الذكي لإدارة المتاجر",
         nav_login: "تسجيل الدخول",
         nav_signup: "حساب جديد",
-        hero_title: "أدر متجرك بذكاء واحترافية",
+        hero_title: "برنامج كاشير وإدارة مخزون للمحلات",
+        why_title: "ليه أصحاب المحلات بيستخدموا SmartGrocer", why_1_t: "سرعة الكاشير", why_1_d: "فاتورة بالباركود في ثوانٍ، وطباعة مباشرة، بدون تعليمات معقدة.", why_2_t: "منع الخسارة من الصلاحية", why_2_d: "تنبيه قبل انتهاء صلاحية المنتجات وتنبيه بالنواقص، فلا ترمي بضاعة ولا تخسر بيع.", why_3_t: "معرفة الربح اليومي", why_3_d: "تقارير مبيعات وأرباح يومية بالعربي، تعرف منها مكسبك الحقيقي بعد الضريبة.",
         hero_subtitle: "منظومة متكاملة لنقاط البيع، إدارة المخزون، والتقارير التحليلية. استمتع بكافة مميزات الباقة الاحترافية مجاناً لمدة 30 يوماً واستعد لزيادة أرباحك.",
         hero_badge: "🎉 تجربة مجانية شاملة 30 يوماً (بدون فيزا)",
         hero_btn_start: "ابدأ تجربتك المجانية الآن",

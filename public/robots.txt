@@ -1,7 +1,7 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 
-# Allow crawling of public promotional pages
+# Public marketing pages
 Allow: /$
 Allow: /index.html
 Allow: /home.html
@@ -10,8 +10,16 @@ Allow: /login.html
 Allow: /signup.html
 Allow: /forgot-password.html
 Allow: /reset-password.html
+Allow: /faq.html
+Allow: /about.html
 Allow: /privacy.html
 Allow: /terms.html
+Allow: /cost-analysis.html
+Allow: /pos/
+Allow: /inventory/
+Allow: /grocery/
+Allow: /pricing/
+Allow: /en/
 Allow: /css/
 Allow: /js/
 Allow: /images/
@@ -25,6 +33,7 @@ Disallow: /sales.html
 Disallow: /reports.html
 Disallow: /support.html
 Disallow: /support-signup.html
+Disallow: /settings.html
 Disallow: /admin/
 Disallow: /api/
 Disallow: /middleware/
