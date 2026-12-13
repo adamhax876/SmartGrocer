@@ -483,6 +483,9 @@
             checkPasswordStrength();
         }
 
+        // This URL is the English signup page: pin the language so a stored Arabic choice cannot leak into it
+        localStorage.setItem('sg_lang', 'en');
+
         function toggleLanguage() {
             let currentLang = localStorage.getItem('sg_lang') || 'en';
             currentLang = currentLang === 'en' ? 'ar' : 'en';
