@@ -155,18 +155,26 @@ router.post('/signup', authLimiter, async (req, res) => {
 
         console.log('✅ User created:', user._id);
 
-        // Send verification email (non-blocking — don't hold up the response)
-        sendVerificationEmail(email, verificationCode, fullName).catch(emailErr => {
-            console.error('⚠️ Email send failed:', emailErr.message);
-            console.log(`📧 [FALLBACK] Verification code for ${email}: ${verificationCode}`);
-        });
+        // Send the verification email and tell the truth about whether it went out:
+        // a customer who never receives a code must not be told to check their inbox.
+        let emailSent = false;
+        let emailError = null;
+        try {
+            await sendVerificationEmail(email, verificationCode, fullName);
+            emailSent = true;
+            console.log(`✅ Verification email accepted for ${email}`);
+        } catch (emailErr) {
+            emailError = emailErr.message;
+            console.error(`❌ Verification email FAILED for ${email}:`, emailErr.message);
+        }
 
-        console.log('📤 Sending response...');
         res.status(201).json({
-            message: 'Account created! Please check your email for the verification code.',
-            userId: user._id
+            message: emailSent
+                ? 'Account created! Please check your email for the verification code.'
+                : 'Account created, but the verification email could not be sent. Use resend to try again.',
+            userId: user._id,
+            emailSent
         });
-        console.log('📤 Response sent!');
         return;
     } catch (error) {
         console.error('❌ SIGNUP ERROR:', error.message);
@@ -175,6 +183,35 @@ router.post('/signup', authLimiter, async (req, res) => {
 });
 
 // Security: dev/clear-users route has been removed permanently as per security audit
+
+// POST /api/auth/resend-verification — issue a fresh code for an unverified account
+router.post('/resend-verification', authLimiter, async (req, res) => {
+    try {
+        const email = String(req.body.email || '').trim();
+        if (!email) return res.status(400).json({ message: 'Email is required' });
+
+        const user = await User.findOne({ email });
+        if (!user) return res.status(200).json({ success: true, emailSent: true }); // do not reveal whether an account exists
+        if (user.isVerified) return res.status(400).json({ message: 'This account is already verified', emailSent: false });
+
+        const verificationCode = generateCode();
+        user.verificationCode = verificationCode;
+        user.verificationExpires = new Date(Date.now() + 10 * 60 * 1000);
+        await user.save();
+
+        try {
+            await sendVerificationEmail(email, verificationCode, user.fullName);
+        } catch (emailErr) {
+            console.error(`❌ Resend verification email FAILED for ${email}:`, emailErr.message);
+            return res.status(502).json({ message: 'The verification email could not be sent', emailSent: false });
+        }
+
+        return res.json({ success: true, emailSent: true, userId: user._id });
+    } catch (error) {
+        console.error('❌ RESEND ERROR:', error.message);
+        return res.status(500).json({ message: 'Internal Server Error' });
+    }
+});
 
 // POST /api/auth/verify
 router.post('/verify', authLimiter, async (req, res) => {
